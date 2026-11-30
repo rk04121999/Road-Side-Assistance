@@ -66,6 +66,17 @@
             android:textSize="15sp" />
 
         <TextView
+            android:id="@+id/tvBookingNotes"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:background="#FFF3E0"
+            android:padding="@dimen/_10sdp"
+            android:textColor="#8A3B00"
+            android:textSize="14sp"
+            android:visibility="gone" />
+
+        <TextView
             android:id="@+id/tvEstimatedPrice"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

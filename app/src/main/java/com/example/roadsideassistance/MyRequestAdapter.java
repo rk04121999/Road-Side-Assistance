@@ -70,6 +70,15 @@ public class MyRequestAdapter extends RecyclerView.Adapter<MyRequestAdapter.Requ
         String status = getText(document, "status", "Pending");
         String fuelType = document.getString("fuelType");
         String fuelQuantity = document.getString("fuelQuantity");
+        String bookingNotes = document.getString("bookingNotes");
+
+        if (bookingNotes != null && !bookingNotes.trim().isEmpty()) {
+            holder.tvBookingNotes.setText("Booking Notes: " + bookingNotes.trim());
+            holder.tvBookingNotes.setVisibility(View.VISIBLE);
+        } else {
+            holder.tvBookingNotes.setText("");
+            holder.tvBookingNotes.setVisibility(View.GONE);
+        }
 
         Object priceValue = document.get("estimatedPrice");
 
@@ -181,7 +190,6 @@ public class MyRequestAdapter extends RecyclerView.Adapter<MyRequestAdapter.Requ
                         Intent.ACTION_DIAL,
                         Uri.parse("tel:" + Uri.encode(technicianPhone.trim()))
                 );
-
                 context.startActivity(callIntent);
             } else {
                 Toast.makeText(context, "Technician phone number unavailable",
@@ -330,6 +338,7 @@ public class MyRequestAdapter extends RecyclerView.Adapter<MyRequestAdapter.Requ
         TextView requestDate;
         TextView tvPreferredSchedule;
         TextView tvEstimatedPrice;
+        TextView tvBookingNotes;
         TextView technicianName;
         TextView technicianPhone;
         TextView technicianVehicle;
@@ -355,6 +364,7 @@ public class MyRequestAdapter extends RecyclerView.Adapter<MyRequestAdapter.Requ
             tvFuelType = itemView.findViewById(R.id.tvFuelType);
             tvFuelQuantity = itemView.findViewById(R.id.tvFuelQuantity);
             tvEstimatedPrice = itemView.findViewById(R.id.tvEstimatedPrice);
+            tvBookingNotes = itemView.findViewById(R.id.tvBookingNotes);
 
             layoutTechnician = itemView.findViewById(R.id.layoutTechnician);
             technicianName = itemView.findViewById(R.id.tvTechnicianName);

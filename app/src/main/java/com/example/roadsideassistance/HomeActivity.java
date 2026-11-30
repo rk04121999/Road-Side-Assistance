@@ -1,4 +1,3 @@
-
 package com.example.roadsideassistance;
 
 import android.content.Intent;
@@ -18,9 +17,9 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.ListenerRegistration;
-import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.SetOptions;
 
 import java.util.ArrayList;
@@ -35,17 +34,26 @@ public class HomeActivity extends AppCompatActivity {
 
     RecyclerView rvGarageServices;
     RecyclerView rvAvailableMechanics;
+    RecyclerView rvUpcomingBookings;
 
     TextView tvHomeMechanicsMessage;
+    TextView tvUpcomingBookingsMessage;
+
+    TextView btnViewAllBookings;
+
+    View layoutUpcomingBookings;
 
     private FirebaseFirestore db;
     private ListenerRegistration mechanicListener;
     private ListenerRegistration favoriteListener;
+    private ListenerRegistration bookingListener;
 
     private MechanicAdapter mechanicAdapter;
+    private HomeUpcomingBookingAdapter upcomingBookingAdapter;
 
     private final List<Mechanic> mechanicList = new ArrayList<>();
     private final Set<String> favoriteIds = new HashSet<>();
+    private final List<DocumentSnapshot> upcomingBookingList = new ArrayList<>();
 
     private String userId;
 
@@ -67,7 +75,7 @@ public class HomeActivity extends AppCompatActivity {
             userId = FirebaseAuth.getInstance().getCurrentUser().getUid();
         }
 
-        Button btnAvailableMechanics = findViewById(R.id.btnAvailableMechanics);
+        TextView btnAvailableMechanics = findViewById(R.id.btnAvailableMechanics);
 
         btnAvailableMechanics.setOnClickListener(v -> {
             Intent intent = new Intent(HomeActivity.this, Mechanics_Activity.class);
@@ -118,8 +126,31 @@ public class HomeActivity extends AppCompatActivity {
 
         rvAvailableMechanics.setAdapter(mechanicAdapter);
 
+        layoutUpcomingBookings = findViewById(R.id.layoutUpcomingBookings);
+        rvUpcomingBookings = findViewById(R.id.rvUpcomingBookings);
+        tvUpcomingBookingsMessage = findViewById(R.id.tvUpcomingBookingsMessage);
+        btnViewAllBookings = findViewById(R.id.btnViewAllBookings);
+
+        rvUpcomingBookings.setLayoutManager(
+                new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
+        );
+
+        rvUpcomingBookings.setNestedScrollingEnabled(false);
+
+        upcomingBookingAdapter = new HomeUpcomingBookingAdapter(
+                this,
+                upcomingBookingList
+        );
+
+        rvUpcomingBookings.setAdapter(upcomingBookingAdapter);
+
+        btnViewAllBookings.setOnClickListener(v -> {
+            startActivity(new Intent(HomeActivity.this, My_Requests_Activity.class));
+        });
+
         loadHomeMechanics();
         loadHomeFavoriteIds();
+        loadUpcomingBookings();
 
         bottomNavigationView = findViewById(R.id.bottomNavigation);
 
@@ -132,8 +163,7 @@ public class HomeActivity extends AppCompatActivity {
                 startActivity(new Intent(HomeActivity.this, ServicesActivity.class));
                 return true;
             } else if (id == R.id.nav_requests) {
-                Intent intent = new Intent(HomeActivity.this, My_Requests_Activity.class);
-                startActivity(intent);
+                startActivity(new Intent(HomeActivity.this, My_Requests_Activity.class));
                 return true;
             } else if (id == R.id.nav_profile) {
                 startActivity(new Intent(HomeActivity.this, Profile_Activity.class));
@@ -249,6 +279,97 @@ public class HomeActivity extends AppCompatActivity {
                 });
     }
 
+    private void loadUpcomingBookings() {
+
+        if (userId == null) {
+            layoutUpcomingBookings.setVisibility(View.GONE);
+            return;
+        }
+
+        layoutUpcomingBookings.setVisibility(View.VISIBLE);
+        tvUpcomingBookingsMessage.setText("Loading your bookings...");
+
+        bookingListener = db.collection("serviceRequests")
+                .whereEqualTo("userId", userId)
+                .addSnapshotListener((snapshot, error) -> {
+
+                    if (isFinishing() || isDestroyed()) {
+                        return;
+                    }
+
+                    if (error != null) {
+                        upcomingBookingList.clear();
+                        upcomingBookingAdapter.notifyDataSetChanged();
+                        layoutUpcomingBookings.setVisibility(View.GONE);
+                        return;
+                    }
+
+                    if (snapshot == null) {
+                        return;
+                    }
+
+                    List<DocumentSnapshot> activeBookings = new ArrayList<>();
+
+                    for (DocumentSnapshot document : snapshot.getDocuments()) {
+
+                        String status = document.getString("status");
+
+                        if (status == null) {
+                            continue;
+                        }
+
+                        if (status.equalsIgnoreCase("Pending")
+                                || status.equalsIgnoreCase("Assigned")
+                                || status.equalsIgnoreCase("Accepted")
+                                || status.equalsIgnoreCase("In Progress")) {
+
+                            activeBookings.add(document);
+                        }
+                    }
+
+                    Collections.sort(activeBookings, (first, second) -> {
+
+                        com.google.firebase.Timestamp firstDate =
+                                first.getTimestamp("createdAt");
+
+                        com.google.firebase.Timestamp secondDate =
+                                second.getTimestamp("createdAt");
+
+                        if (firstDate == null && secondDate == null) {
+                            return 0;
+                        }
+
+                        if (firstDate == null) {
+                            return 1;
+                        }
+
+                        if (secondDate == null) {
+                            return -1;
+                        }
+
+                        return secondDate.compareTo(firstDate);
+                    });
+
+                    upcomingBookingList.clear();
+
+                    int count = Math.min(activeBookings.size(), 3);
+
+                    for (int i = 0; i < count; i++) {
+                        upcomingBookingList.add(activeBookings.get(i));
+                    }
+
+                    upcomingBookingAdapter.notifyDataSetChanged();
+
+                    if (upcomingBookingList.isEmpty()) {
+                        layoutUpcomingBookings.setVisibility(View.GONE);
+                    } else {
+                        layoutUpcomingBookings.setVisibility(View.VISIBLE);
+                        rvUpcomingBookings.setVisibility(View.VISIBLE);
+                        tvUpcomingBookingsMessage.setText("");
+                    }
+                });
+    }
+
     private void updateLastUsed() {
 
         if (userId == null || userId.isEmpty()) {
@@ -281,6 +402,10 @@ public class HomeActivity extends AppCompatActivity {
 
         if (favoriteListener != null) {
             favoriteListener.remove();
+        }
+
+        if (bookingListener != null) {
+            bookingListener.remove();
         }
 
         super.onDestroy();

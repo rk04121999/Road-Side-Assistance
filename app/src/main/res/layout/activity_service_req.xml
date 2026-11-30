@@ -276,6 +276,39 @@
 
         </androidx.cardview.widget.CardView>
 
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:layout_marginBottom="8dp"
+            android:text="Booking Notes (Optional)"
+            android:textColor="#222222"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="@dimen/_10sdp"
+            app:cardElevation="@dimen/_5sdp">
+
+            <EditText
+                android:id="@+id/etBookingNotes"
+                android:layout_width="match_parent"
+                android:layout_height="110dp"
+                android:background="#FFFFFF"
+                android:gravity="top|start"
+                android:hint="Add any special instructions (e.g. Check brakes, inspect battery...)"
+                android:inputType="textCapSentences|textMultiLine"
+                android:maxLength="500"
+                android:minLines="3"
+                android:padding="12dp"
+                android:scrollbars="vertical"
+                android:textColor="#222222"
+                android:textColorHint="#777777" />
+
+        </androidx.cardview.widget.CardView>
+
         <Button
             android:id="@+id/btnSubmitServiceRequest"
             android:layout_width="match_parent"

@@ -16,12 +16,15 @@ import android.widget.LinearLayout;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
+
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
+
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
@@ -36,7 +39,7 @@ public class Service_Req_Activity extends AppCompatActivity {
 
     private TextView SelectedService, tvEstimatedPrice;
     private AutoCompleteTextView etVehicleType, etServiceIssue;
-    private EditText etServiceLocation;
+    private EditText etServiceLocation, etBookingNotes;
     private Button btnSubmitServiceRequest;
     private Button btnPreferredDate, btnPreferredTime;
     private LinearLayout layoutPreferredSchedule;
@@ -76,6 +79,7 @@ public class Service_Req_Activity extends AppCompatActivity {
         etVehicleType = findViewById(R.id.etVehicleType);
         etServiceIssue = findViewById(R.id.etServiceIssue);
         etServiceLocation = findViewById(R.id.etServiceLocation);
+        etBookingNotes = findViewById(R.id.etBookingNotes);
         btnSubmitServiceRequest = findViewById(R.id.btnSubmitServiceRequest);
 
         LinearLayout layoutFuelOptions = findViewById(R.id.layoutFuelOptions);
@@ -183,9 +187,11 @@ public class Service_Req_Activity extends AppCompatActivity {
         if (!isPreferredScheduleService()) {
             preferredDate = "";
             preferredTime = "";
+
             if (btnPreferredDate != null) {
                 btnPreferredDate.setText("Select Preferred Date");
             }
+
             if (btnPreferredTime != null) {
                 btnPreferredTime.setText("Select Preferred Time");
             }
@@ -444,6 +450,7 @@ public class Service_Req_Activity extends AppCompatActivity {
         etVehicleType.setText(vehicle == null ? "" : vehicle, false);
         etServiceIssue.setText(issue == null ? "" : issue, false);
         etServiceLocation.setText(location == null ? "" : location);
+        etBookingNotes.setText("");
 
         if ("Fuel Delivery".equalsIgnoreCase(serviceName)) {
             selectSpinnerItem(spinnerFuelType, fuelType);
@@ -715,10 +722,14 @@ public class Service_Req_Activity extends AppCompatActivity {
                     String vehicle = document.getString("vehicleType");
                     String issue = document.getString("issue");
                     String location = document.getString("location");
+                    String bookingNotes = document.getString("bookingNotes");
 
                     etVehicleType.setText(vehicle == null ? "" : vehicle, false);
                     etServiceIssue.setText(issue == null ? "" : issue, false);
                     etServiceLocation.setText(location == null ? "" : location);
+                    etBookingNotes.setText(
+                            bookingNotes == null ? "" : bookingNotes
+                    );
 
                     selectSpinnerItem(spinnerFuelType,
                             document.getString("fuelType"));
@@ -760,6 +771,13 @@ public class Service_Req_Activity extends AppCompatActivity {
         String vehicle = etVehicleType.getText().toString().trim();
         String issue = etServiceIssue.getText().toString().trim();
         String location = etServiceLocation.getText().toString().trim();
+        String bookingNotes = etBookingNotes.getText().toString().trim();
+
+        if (bookingNotes.length() > 500) {
+            etBookingNotes.setError("Maximum 500 characters allowed");
+            etBookingNotes.requestFocus();
+            return;
+        }
 
         if (vehicle.isEmpty()) {
             etVehicleType.setError("Enter or select vehicle type");
@@ -819,12 +837,16 @@ public class Service_Req_Activity extends AppCompatActivity {
             String issue,
             String location
     ) {
+        String bookingNotes = etBookingNotes.getText().toString().trim();
+
         StringBuilder details = new StringBuilder();
 
         details.append("Service: ").append(serviceName)
                 .append("\nVehicle: ").append(vehicle)
                 .append("\nIssue: ").append(issue)
                 .append("\nLocation: ").append(location)
+                .append("\nBooking Notes: ")
+                .append(bookingNotes.isEmpty() ? "Not provided" : bookingNotes)
                 .append("\nEstimated Price: ₹").append(Math.round(estimatedPrice));
 
         if (isPreferredScheduleService()) {
@@ -869,6 +891,8 @@ public class Service_Req_Activity extends AppCompatActivity {
         request.put("vehicleType", vehicle);
         request.put("issue", issue);
         request.put("location", location);
+        request.put("bookingNotes",
+                etBookingNotes.getText().toString().trim());
         request.put("estimatedPrice", Math.round(estimatedPrice));
         request.put("updatedAt", FieldValue.serverTimestamp());
 
