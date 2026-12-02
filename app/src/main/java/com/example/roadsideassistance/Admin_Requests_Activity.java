@@ -68,6 +68,13 @@ public class Admin_Requests_Activity extends AppCompatActivity {
                 ))
         );
 
+        findViewById(R.id.btnManageServiceProviders).setOnClickListener(v ->
+                startActivity(new android.content.Intent(
+                        Admin_Requests_Activity.this,
+                        Admin_Service_Providers_Activity.class
+                ))
+        );
+
         tvAdminRequestMessage.setText("Loading requests...");
 
         user.getIdToken(true)

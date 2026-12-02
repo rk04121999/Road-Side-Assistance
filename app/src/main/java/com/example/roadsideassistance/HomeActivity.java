@@ -1,9 +1,9 @@
+
 package com.example.roadsideassistance;
 
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -27,6 +27,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.Map;
 
 public class HomeActivity extends AppCompatActivity {
 
@@ -38,15 +39,30 @@ public class HomeActivity extends AppCompatActivity {
 
     TextView tvHomeMechanicsMessage;
     TextView tvUpcomingBookingsMessage;
-
     TextView btnViewAllBookings;
 
+    TextView tvProviderCardTitle;
+    TextView tvProviderCardMessage;
+    TextView tvProviderCardAction;
+
+    View cardRegisterServiceProvider;
     View layoutUpcomingBookings;
+
+
+    private RecyclerView rvServiceProviders;
+    private TextView tvServiceProvidersMessage;
+
+    private HomeServiceProviderAdapter serviceProviderAdapter;
+
+    private final List<Map<String, Object>> serviceProviderList = new ArrayList<>();
+
+    private ListenerRegistration serviceProviderListener;
 
     private FirebaseFirestore db;
     private ListenerRegistration mechanicListener;
     private ListenerRegistration favoriteListener;
     private ListenerRegistration bookingListener;
+    private ListenerRegistration providerListener;
 
     private MechanicAdapter mechanicAdapter;
     private HomeUpcomingBookingAdapter upcomingBookingAdapter;
@@ -56,6 +72,7 @@ public class HomeActivity extends AppCompatActivity {
     private final List<DocumentSnapshot> upcomingBookingList = new ArrayList<>();
 
     private String userId;
+    private String providerStatus = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -69,6 +86,18 @@ public class HomeActivity extends AppCompatActivity {
             return insets;
         });
 
+        rvServiceProviders = findViewById(R.id.rvServiceProviders);
+        tvServiceProvidersMessage = findViewById(R.id.tvServiceProvidersMessage);
+
+        rvServiceProviders.setLayoutManager(
+                new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
+        );
+
+        rvServiceProviders.setNestedScrollingEnabled(false);
+
+        serviceProviderAdapter = new HomeServiceProviderAdapter(serviceProviderList);
+        rvServiceProviders.setAdapter(serviceProviderAdapter);
+
         db = FirebaseFirestore.getInstance();
 
         if (FirebaseAuth.getInstance().getCurrentUser() != null) {
@@ -81,6 +110,16 @@ public class HomeActivity extends AppCompatActivity {
             Intent intent = new Intent(HomeActivity.this, Mechanics_Activity.class);
             startActivity(intent);
         });
+
+        cardRegisterServiceProvider = findViewById(R.id.cardRegisterServiceProvider);
+        tvProviderCardTitle = findViewById(R.id.tvProviderCardTitle);
+        tvProviderCardMessage = findViewById(R.id.tvProviderCardMessage);
+        tvProviderCardAction = findViewById(R.id.tvProviderCardAction);
+
+        cardRegisterServiceProvider.setOnClickListener(v -> openProviderPage());
+
+        loadProviderStatus();
+        loadApprovedServiceProviders();
 
         rvGarageServices = findViewById(R.id.rvGarageServices);
 
@@ -172,6 +211,111 @@ public class HomeActivity extends AppCompatActivity {
 
             return false;
         });
+    }
+
+    private void loadProviderStatus() {
+
+        if (userId == null) {
+            return;
+        }
+
+        providerListener = db.collection("serviceProviders")
+                .document(userId)
+                .addSnapshotListener((document, error) -> {
+
+                    if (isFinishing() || isDestroyed()) {
+                        return;
+                    }
+
+                    if (error != null) {
+                        tvProviderCardTitle.setText("Service Provider");
+                        tvProviderCardMessage.setText("Unable to check application status.");
+                        tvProviderCardAction.setText("Retry");
+                        return;
+                    }
+
+                    if (document == null || !document.exists()) {
+                        providerStatus = "";
+                        tvProviderCardTitle.setText("Become a Service Provider");
+                        tvProviderCardMessage.setText(
+                                "Register your business and offer roadside services"
+                        );
+                        tvProviderCardAction.setText("Register →");
+                        return;
+                    }
+
+                    String status = document.getString("verificationStatus");
+
+                    providerStatus = status == null ? "" : status;
+
+                    if (providerStatus.equalsIgnoreCase("PENDING")) {
+
+                        tvProviderCardTitle.setText("Application Under Review");
+                        tvProviderCardMessage.setText(
+                                "Your service provider application is waiting for admin approval."
+                        );
+                        tvProviderCardAction.setText("View Status");
+
+                    } else if (providerStatus.equalsIgnoreCase("APPROVED")) {
+
+                        tvProviderCardTitle.setText("Service Provider Dashboard");
+                        tvProviderCardMessage.setText(
+                                "Your business is approved. Manage your services and requests."
+                        );
+                        tvProviderCardAction.setText("Open →");
+
+                    } else if (providerStatus.equalsIgnoreCase("REJECTED")) {
+
+                        tvProviderCardTitle.setText("Application Rejected");
+                        tvProviderCardMessage.setText(
+                                "Your application was not approved. You can apply again."
+                        );
+                        tvProviderCardAction.setText("Apply Again →");
+
+                    } else {
+
+                        tvProviderCardTitle.setText("Become a Service Provider");
+                        tvProviderCardMessage.setText(
+                                "Register your business and offer roadside services"
+                        );
+                        tvProviderCardAction.setText("Register →");
+                    }
+                });
+    }
+
+    private void openProviderPage() {
+
+        if (providerStatus == null || providerStatus.isEmpty()) {
+            startActivity(new Intent(
+                    HomeActivity.this,
+                    ServiceProviderRegistrationActivity.class
+            ));
+            return;
+        }
+
+        if (providerStatus.equalsIgnoreCase("APPROVED")) {
+            startActivity(new Intent(
+                    HomeActivity.this,
+                    ServiceProviderDashboardActivity.class
+            ));
+            return;
+        }
+
+        if (providerStatus.equalsIgnoreCase("PENDING")) {
+            ToastMessage("Your application is waiting for admin approval.");
+            return;
+        }
+
+        if (providerStatus.equalsIgnoreCase("REJECTED")) {
+            startActivity(new Intent(
+                    HomeActivity.this,
+                    ServiceProviderRegistrationActivity.class
+            ));
+        }
+    }
+
+    private void ToastMessage(String message) {
+        android.widget.Toast.makeText(this, message, android.widget.Toast.LENGTH_SHORT).show();
     }
 
     private void loadHomeMechanics() {
@@ -387,6 +531,55 @@ public class HomeActivity extends AppCompatActivity {
                 );
     }
 
+    private void loadApprovedServiceProviders() {
+
+        tvServiceProvidersMessage.setText("Loading available service providers...");
+
+        serviceProviderListener = db.collection("serviceProviders")
+                .whereEqualTo("verificationStatus", "APPROVED")
+                .addSnapshotListener((snapshot, error) -> {
+
+                    if (isFinishing() || isDestroyed()) {
+                        return;
+                    }
+
+                    if (error != null) {
+                        tvServiceProvidersMessage.setText(
+                                "Unable to load service providers."
+                        );
+                        return;
+                    }
+
+                    if (snapshot == null) {
+                        return;
+                    }
+
+                    serviceProviderList.clear();
+
+                    for (DocumentSnapshot document : snapshot.getDocuments()) {
+
+                        Map<String, Object> provider = document.getData();
+
+                        if (provider != null) {
+                            serviceProviderList.add(provider);
+                        }
+                    }
+
+                    serviceProviderAdapter.notifyDataSetChanged();
+
+                    if (serviceProviderList.isEmpty()) {
+                        tvServiceProvidersMessage.setText(
+                                "No approved service providers available."
+                        );
+                    } else {
+                        tvServiceProvidersMessage.setText(
+                                serviceProviderList.size()
+                                        + " service providers available"
+                        );
+                    }
+                });
+    }
+
     @Override
     protected void onStart() {
         super.onStart();
@@ -406,6 +599,13 @@ public class HomeActivity extends AppCompatActivity {
 
         if (bookingListener != null) {
             bookingListener.remove();
+        }
+
+        if (providerListener != null) {
+            providerListener.remove();
+        }
+        if (serviceProviderListener != null) {
+            serviceProviderListener.remove();
         }
 
         super.onDestroy();
