@@ -1,6 +1,9 @@
+
 package com.example.roadsideassistance;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -20,6 +23,8 @@ public class ServiceProviderDashboardActivity extends AppCompatActivity {
     private TextView tvServices;
     private TextView tvCharges;
 
+    private Button btnManageProfile;
+
     private FirebaseFirestore db;
 
     @Override
@@ -32,6 +37,8 @@ public class ServiceProviderDashboardActivity extends AppCompatActivity {
         tvServices = findViewById(R.id.tvProviderDashboardServices);
         tvCharges = findViewById(R.id.tvProviderDashboardCharges);
 
+        btnManageProfile = findViewById(R.id.btnManageProviderProfile);
+
         db = FirebaseFirestore.getInstance();
 
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
@@ -41,6 +48,14 @@ public class ServiceProviderDashboardActivity extends AppCompatActivity {
             finish();
             return;
         }
+
+        btnManageProfile.setOnClickListener(view -> {
+            Intent intent = new Intent(
+                    ServiceProviderDashboardActivity.this,
+                    ManageServiceProviderProfileActivity.class
+            );
+            startActivity(intent);
+        });
 
         loadProviderDetails(user.getUid());
     }
@@ -82,7 +97,9 @@ public class ServiceProviderDashboardActivity extends AppCompatActivity {
                         StringBuilder serviceText = new StringBuilder();
 
                         for (String service : services) {
-                            serviceText.append("• ").append(service).append("\n");
+                            serviceText.append("• ")
+                                    .append(service)
+                                    .append("\n");
                         }
 
                         tvServices.setText(serviceText.toString());
