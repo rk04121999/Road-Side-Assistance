@@ -1,135 +1,258 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F5F5"
+    android:background="@drawable/bg_app_screen"
+    android:fillViewport="true"
     android:fitsSystemWindows="true"
-    android:orientation="vertical"
-    android:padding="16dp">
+    android:clipToPadding="false"
+    android:padding="@dimen/_12sdp">
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="60dp"
-        android:background="@drawable/bg_service_red_gradient"
-        android:gravity="center"
-        android:text="Admin Dashboard"
-        android:textColor="#FFFFFF"
-        android:textSize="23sp"
-        android:textStyle="bold" />
-
-    <androidx.cardview.widget.CardView
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="14dp"
-        app:cardCornerRadius="14dp"
-        app:cardElevation="4dp">
+        android:orientation="vertical">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="16dp">
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@drawable/bg_app_button_primary"
+            android:padding="@dimen/_14sdp">
 
-            <TextView
-                android:layout_width="match_parent"
+            <ImageView
+                android:layout_width="@dimen/_40sdp"
+                android:layout_height="@dimen/_40sdp"
+                android:src="@android:drawable/ic_menu_manage"
+                app:tint="@color/color_on_primary"
+                android:contentDescription="Admin dashboard" />
+
+            <LinearLayout
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:text="Manage Mechanics"
-                android:textColor="#222222"
-                android:textSize="18sp"
-                android:textStyle="bold" />
+                android:layout_marginStart="@dimen/_12sdp"
+                android:layout_weight="1"
+                android:orientation="vertical">
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
-                android:text="Add, edit, delete and manage mechanic availability."
-                android:textColor="#666666"
-                android:textSize="13sp" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Admin Dashboard"
+                    android:textColor="@color/color_on_primary"
+                    android:textSize="@dimen/_19ssp"
+                    android:textStyle="bold" />
 
-            <Button
-                android:id="@+id/btnManageMechanics"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/bg_signup_btn"
-                android:text="Manage Mechanics"
-                android:textAllCaps="false"
-                android:textColor="#FFFFFF"
-                app:backgroundTint="@null" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_4sdp"
+                    android:text="Manage your roadside assistance platform"
+                    android:textColor="@color/color_on_primary"
+                    android:alpha="0.85"
+                    android:textSize="@dimen/_10ssp" />
+
+            </LinearLayout>
 
         </LinearLayout>
-    </androidx.cardview.widget.CardView>
 
-    <androidx.cardview.widget.CardView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        app:cardCornerRadius="14dp"
-        app:cardElevation="4dp">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_16sdp"
+            android:layout_marginBottom="@dimen/_10sdp"
+            android:text="Management"
+            android:textColor="@color/color_text_primary"
+            android:textSize="@dimen/_17ssp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_173sdp"
+            android:orientation="horizontal"
+            android:baselineAligned="false">
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="@dimen/_5sdp"
+                app:cardBackgroundColor="@color/color_surface"
+                app:cardCornerRadius="@dimen/_14sdp"
+                app:cardElevation="@dimen/_3sdp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:gravity="center_horizontal"
+                    android:padding="@dimen/_10sdp">
+
+                    <ImageView
+                        android:layout_width="@dimen/_42sdp"
+                        android:layout_height="@dimen/_42sdp"
+                        android:background="@drawable/bg_app_icon_container"
+                        android:padding="@dimen/_9sdp"
+                        android:src="@android:drawable/ic_menu_myplaces"
+                        app:tint="@color/color_primary"
+                        android:contentDescription="Manage mechanics" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_8sdp"
+                        android:text="Manage Mechanics"
+                        android:textColor="@color/color_text_primary"
+                        android:textSize="@dimen/_13ssp"
+                        android:textStyle="bold"
+                        android:gravity="center" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:text="Add, edit and manage mechanics."
+                        android:textColor="@color/color_text_secondary"
+                        android:textSize="@dimen/_10ssp"
+                        android:gravity="center" />
+
+                    <Button
+                        android:id="@+id/btnManageMechanics"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/_42sdp"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:background="@drawable/bg_app_button_primary"
+                        app:backgroundTint="@null"
+                        android:text="Manage"
+                        android:textAllCaps="false"
+                        android:textColor="@color/color_on_primary"
+                        android:textSize="@dimen/_12ssp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+            </androidx.cardview.widget.CardView>
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="@dimen/_5sdp"
+                app:cardBackgroundColor="@color/color_surface"
+                app:cardCornerRadius="@dimen/_14sdp"
+                app:cardElevation="@dimen/_3sdp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:gravity="center_horizontal"
+                    android:padding="@dimen/_10sdp">
+
+                    <ImageView
+                        android:layout_width="@dimen/_42sdp"
+                        android:layout_height="@dimen/_42sdp"
+                        android:background="@drawable/bg_app_icon_container"
+                        android:padding="@dimen/_9sdp"
+                        android:src="@android:drawable/ic_menu_agenda"
+                        app:tint="@color/color_primary"
+                        android:contentDescription="Manage service providers" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_8sdp"
+                        android:text="Service Providers"
+                        android:textColor="@color/color_text_primary"
+                        android:textSize="@dimen/_13ssp"
+                        android:textStyle="bold"
+                        android:gravity="center" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:text="Review and manage provider applications."
+                        android:textColor="@color/color_text_secondary"
+                        android:textSize="@dimen/_10ssp"
+                        android:gravity="center" />
+
+                    <Button
+                        android:id="@+id/btnManageServiceProviders"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/_42sdp"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:background="@drawable/bg_app_button_primary"
+                        app:backgroundTint="@null"
+                        android:text="Manage"
+                        android:textAllCaps="false"
+                        android:textColor="@color/color_on_primary"
+                        android:textSize="@dimen/_12ssp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+            </androidx.cardview.widget.CardView>
+
+        </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="16dp">
+            android:layout_marginTop="@dimen/_18sdp"
+            android:layout_marginBottom="@dimen/_8sdp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
             <TextView
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:text="Service Provider Applications"
-                android:textColor="#222222"
-                android:textSize="18sp"
+                android:layout_weight="1"
+                android:text="All Service Requests"
+                android:textColor="@color/color_text_primary"
+                android:textSize="@dimen/_17ssp"
                 android:textStyle="bold" />
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
-                android:text="Review provider registrations, services and charges. Accept or reject applications."
-                android:textColor="#666666"
-                android:textSize="13sp" />
-
-            <Button
-                android:id="@+id/btnManageServiceProviders"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/bg_signup_btn"
-                android:text="Manage Service Providers"
-                android:textAllCaps="false"
-                android:textColor="#FFFFFF"
-                app:backgroundTint="@null" />
+            <ImageView
+                android:layout_width="@dimen/_24sdp"
+                android:layout_height="@dimen/_24sdp"
+                android:src="@android:drawable/ic_menu_recent_history"
+                app:tint="@color/color_primary"
+                android:contentDescription="Service request history" />
 
         </LinearLayout>
-    </androidx.cardview.widget.CardView>
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="18dp"
-        android:text="All Service Requests"
-        android:textColor="#222222"
-        android:textSize="19sp"
-        android:textStyle="bold" />
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardBackgroundColor="@color/color_surface"
+            app:cardCornerRadius="@dimen/_10sdp"
+            app:cardElevation="@dimen/_2sdp">
 
-    <TextView
-        android:id="@+id/tvAdminRequestMessage"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:padding="10dp"
-        android:text="Loading requests..."
-        android:textColor="#666666"
-        android:textSize="14sp" />
+            <TextView
+                android:id="@+id/tvAdminRequestMessage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:padding="@dimen/_12sdp"
+                android:text="Loading requests..."
+                android:textColor="@color/color_text_secondary"
+                android:textSize="@dimen/_12ssp" />
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recyclerAdminRequests"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:clipToPadding="false"
-        android:overScrollMode="never"
-        android:paddingBottom="8dp" />
+        </androidx.cardview.widget.CardView>
 
-</LinearLayout>
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerAdminRequests"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:nestedScrollingEnabled="false"
+            android:clipToPadding="false"
+            android:overScrollMode="never"
+            android:paddingBottom="@dimen/_12sdp" />
+
+    </LinearLayout>
+
+</androidx.core.widget.NestedScrollView>

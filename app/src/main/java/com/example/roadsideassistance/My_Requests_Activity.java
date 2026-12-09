@@ -8,6 +8,7 @@ import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.ScrollView;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -43,6 +44,8 @@ public class My_Requests_Activity extends AppCompatActivity {
     private Button btnFromDate;
     private Button btnToDate;
     private Button btnClearDateFilter;
+    private Button btnToggleFilters;
+    private ScrollView scrollRequestFilters;
 
     private FirebaseFirestore firestore;
     private MyRequestAdapter adapter;
@@ -81,6 +84,20 @@ public class My_Requests_Activity extends AppCompatActivity {
         btnFromDate = findViewById(R.id.btnFromDate);
         btnToDate = findViewById(R.id.btnToDate);
         btnClearDateFilter = findViewById(R.id.btnClearDateFilter);
+        btnToggleFilters = findViewById(R.id.btnToggleFilters);
+        scrollRequestFilters = findViewById(R.id.scrollRequestFilters);
+
+        scrollRequestFilters.setVisibility(View.GONE);
+
+        btnToggleFilters.setOnClickListener(v -> {
+            if (scrollRequestFilters.getVisibility() == View.VISIBLE) {
+                scrollRequestFilters.setVisibility(View.GONE);
+                btnToggleFilters.setText("FILTER REQUESTS ▼");
+            } else {
+                scrollRequestFilters.setVisibility(View.VISIBLE);
+                btnToggleFilters.setText("FILTER REQUESTS ▲");
+            }
+        });
 
         firestore = FirebaseFirestore.getInstance();
 

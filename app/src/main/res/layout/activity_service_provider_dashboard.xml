@@ -4,62 +4,108 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fitsSystemWindows="true"
-    android:background="#F5F5F5"
-    android:fillViewport="true">
+    android:background="@drawable/bg_app_screen"
+    android:fillViewport="true"
+    android:clipToPadding="false">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:padding="@dimen/_16sdp"
+        android:paddingBottom="@dimen/_28sdp">
 
-        <TextView
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Service Provider Dashboard"
-            android:textColor="#171717"
-            android:textSize="24sp"
-            android:textStyle="bold" />
+            android:orientation="vertical"
+            android:padding="@dimen/_20sdp"
+            android:background="@drawable/bg_app_button_primary">
 
-        <TextView
-            android:id="@+id/tvProviderDashboardBusiness"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Business Name"
-            android:textColor="#666666"
-            android:textSize="16sp" />
+            <ImageView
+                android:layout_width="@dimen/_48sdp"
+                android:layout_height="@dimen/_48sdp"
+                android:src="@android:drawable/ic_menu_myplaces"
+                app:tint="@color/color_on_primary"
+                android:contentDescription="Provider dashboard" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_12sdp"
+                android:text="Service Provider Dashboard"
+                android:textColor="@color/color_on_primary"
+                android:textSize="@dimen/_21ssp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvProviderDashboardBusiness"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_7sdp"
+                android:text="Business Name"
+                android:textColor="@color/color_on_primary"
+                android:alpha="0.85"
+                android:textSize="@dimen/_14ssp" />
+
+        </LinearLayout>
 
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="22dp"
-            app:cardCornerRadius="14dp"
-            app:cardElevation="4dp">
+            android:layout_marginTop="@dimen/_18sdp"
+            app:cardBackgroundColor="@color/color_surface"
+            app:cardCornerRadius="@dimen/_14sdp"
+            app:cardElevation="@dimen/_3sdp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="18dp">
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:padding="@dimen/_16sdp">
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Provider Verification"
-                    android:textColor="#171717"
-                    android:textSize="17sp"
-                    android:textStyle="bold" />
+                <LinearLayout
+                    android:layout_width="@dimen/_46sdp"
+                    android:layout_height="@dimen/_46sdp"
+                    android:gravity="center"
+                    android:background="@drawable/bg_app_icon_container">
 
-                <TextView
-                    android:id="@+id/tvProviderDashboardStatus"
-                    android:layout_width="match_parent"
+                    <ImageView
+                        android:layout_width="@dimen/_24sdp"
+                        android:layout_height="@dimen/_24sdp"
+                        android:src="@android:drawable/ic_lock_idle_lock"
+                        app:tint="@color/color_primary"
+                        android:contentDescription="Verification" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:text="APPROVED"
-                    android:textColor="#2E7D32"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
+                    android:layout_marginStart="@dimen/_14sdp"
+                    android:orientation="vertical"
+                    android:layout_weight="1">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Provider Verification"
+                        android:textColor="@color/color_text_primary"
+                        android:textSize="@dimen/_15ssp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvProviderDashboardStatus"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_7sdp"
+                        android:text="APPROVED"
+                        android:textColor="@color/color_primary"
+                        android:textSize="@dimen/_13ssp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
 
             </LinearLayout>
 
@@ -68,32 +114,65 @@
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            app:cardCornerRadius="14dp"
-            app:cardElevation="4dp">
+            android:layout_marginTop="@dimen/_14sdp"
+            app:cardBackgroundColor="@color/color_surface"
+            app:cardCornerRadius="@dimen/_14sdp"
+            app:cardElevation="@dimen/_3sdp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="18dp">
+                android:padding="@dimen/_16sdp">
 
-                <TextView
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="My Registered Services"
-                    android:textColor="#171717"
-                    android:textSize="18sp"
-                    android:textStyle="bold" />
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="@dimen/_42sdp"
+                        android:layout_height="@dimen/_42sdp"
+                        android:gravity="center"
+                        android:background="@drawable/bg_app_icon_container">
+
+                        <ImageView
+                            android:layout_width="@dimen/_22sdp"
+                            android:layout_height="@dimen/_22sdp"
+                            android:src="@android:drawable/ic_menu_agenda"
+                            app:tint="@color/color_primary"
+                            android:contentDescription="Services" />
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_12sdp"
+                        android:layout_weight="1"
+                        android:text="My Registered Services"
+                        android:textColor="@color/color_text_primary"
+                        android:textSize="@dimen/_16ssp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_1sdp"
+                    android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginBottom="@dimen/_12sdp"
+                    android:background="@color/color_divider" />
 
                 <TextView
                     android:id="@+id/tvProviderDashboardServices"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
                     android:text="Loading services..."
-                    android:textColor="#555555"
-                    android:textSize="15sp" />
+                    android:textColor="@color/color_text_secondary"
+                    android:textSize="@dimen/_13ssp"
+                    android:lineSpacingExtra="@dimen/_4sdp" />
 
             </LinearLayout>
 
@@ -102,32 +181,65 @@
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            app:cardCornerRadius="14dp"
-            app:cardElevation="4dp">
+            android:layout_marginTop="@dimen/_14sdp"
+            app:cardBackgroundColor="@color/color_surface"
+            app:cardCornerRadius="@dimen/_14sdp"
+            app:cardElevation="@dimen/_3sdp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="18dp">
+                android:padding="@dimen/_16sdp">
 
-                <TextView
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="My Service Charges"
-                    android:textColor="#171717"
-                    android:textSize="18sp"
-                    android:textStyle="bold" />
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="@dimen/_42sdp"
+                        android:layout_height="@dimen/_42sdp"
+                        android:gravity="center"
+                        android:background="@drawable/bg_app_icon_container">
+
+                        <ImageView
+                            android:layout_width="@dimen/_22sdp"
+                            android:layout_height="@dimen/_22sdp"
+                            android:src="@android:drawable/ic_menu_info_details"
+                            app:tint="@color/color_primary"
+                            android:contentDescription="Charges" />
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_12sdp"
+                        android:layout_weight="1"
+                        android:text="My Service Charges"
+                        android:textColor="@color/color_text_primary"
+                        android:textSize="@dimen/_16ssp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_1sdp"
+                    android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_marginBottom="@dimen/_12sdp"
+                    android:background="@color/color_divider" />
 
                 <TextView
                     android:id="@+id/tvProviderDashboardCharges"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
                     android:text="Loading charges..."
-                    android:textColor="#555555"
-                    android:textSize="15sp" />
+                    android:textColor="@color/color_text_secondary"
+                    android:textSize="@dimen/_13ssp"
+                    android:lineSpacingExtra="@dimen/_4sdp" />
 
             </LinearLayout>
 
@@ -136,15 +248,17 @@
         <Button
             android:id="@+id/btnManageProviderProfile"
             android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:layout_marginTop="22dp"
-            android:layout_marginBottom="12dp"
-            android:backgroundTint="#D32F2F"
+            android:layout_height="@dimen/_52sdp"
+            android:layout_marginTop="@dimen/_22sdp"
+            android:layout_marginBottom="@dimen/_12sdp"
+            android:background="@drawable/bg_app_button_primary"
+            app:backgroundTint="@null"
             android:text="Manage Business Profile"
             android:textAllCaps="false"
-            android:textColor="#FFFFFF"
-            android:textSize="16sp"
-            android:textStyle="bold" />
+            android:textColor="@color/color_on_primary"
+            android:textSize="@dimen/_14ssp"
+            android:textStyle="bold"
+            android:elevation="@dimen/_2sdp" />
 
     </LinearLayout>
 

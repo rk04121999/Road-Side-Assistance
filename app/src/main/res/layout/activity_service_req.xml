@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F5F5"
+    android:background="@drawable/bg_app_screen"
     android:fitsSystemWindows="true"
     android:fillViewport="true"
     android:clipToPadding="false">
@@ -12,45 +12,55 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:padding="@dimen/_16sdp">
 
-        <TextView
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="65dp"
-            android:background="@drawable/bg_service_red_gradient"
+            android:layout_height="@dimen/_64sdp"
+            android:background="@drawable/bg_app_button_primary"
             android:gravity="center"
-            android:text="Service Request Form"
-            android:textColor="#FFFFFF"
-            android:textSize="23sp"
-            android:textStyle="bold" />
+            android:orientation="vertical"
+            android:padding="@dimen/_10sdp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="Service Request Form"
+                android:textColor="@color/color_on_primary"
+                android:textSize="@dimen/_21ssp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="@dimen/_20sdp"
             android:text="Selected Service"
-            android:textColor="#222222"
-            android:textSize="16sp"
+            android:textColor="@color/color_text_primary"
+            android:textSize="@dimen/_15ssp"
             android:textStyle="bold" />
 
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:layout_marginTop="5dp"
-            app:cardCornerRadius="@dimen/_10sdp"
-            app:cardElevation="@dimen/_5sdp">
+            android:layout_height="@dimen/_54sdp"
+            android:layout_marginTop="@dimen/_7sdp"
+            app:cardBackgroundColor="@color/color_surface"
+            app:cardCornerRadius="@dimen/card_radius"
+            app:cardElevation="@dimen/_2sdp">
 
             <TextView
                 android:id="@+id/tvSelectedService"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:background="#FFFFFF"
+                android:background="@drawable/bg_app_input"
                 android:gravity="center_vertical"
-                android:paddingStart="12dp"
-                android:paddingEnd="12dp"
+                android:paddingStart="@dimen/_14sdp"
+                android:paddingEnd="@dimen/_14sdp"
                 android:text="Tow Truck"
-                android:textColor="#B00000"
-                android:textSize="17sp"
+                android:textColor="@color/color_primary"
+                android:textSize="@dimen/_16ssp"
                 android:textStyle="bold" />
 
         </androidx.cardview.widget.CardView>
@@ -58,65 +68,69 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="@dimen/_18sdp"
             android:text="Vehicle Type"
-            android:textColor="#222222"
-            android:textSize="16sp"
+            android:textColor="@color/color_text_primary"
+            android:textSize="@dimen/_15ssp"
             android:textStyle="bold" />
 
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:layout_marginTop="5dp"
-            app:cardCornerRadius="@dimen/_10sdp"
-            app:cardElevation="@dimen/_5sdp">
+            android:layout_height="@dimen/_54sdp"
+            android:layout_marginTop="@dimen/_7sdp"
+            app:cardBackgroundColor="@color/color_surface"
+            app:cardCornerRadius="@dimen/card_radius"
+            app:cardElevation="@dimen/_2sdp">
 
             <AutoCompleteTextView
                 android:id="@+id/etVehicleType"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:background="#FFFFFF"
+                android:background="@drawable/bg_app_input"
                 android:completionThreshold="1"
                 android:gravity="center_vertical"
                 android:hint="Type or select vehicle"
                 android:inputType="textCapWords"
-                android:paddingStart="12dp"
-                android:paddingEnd="12dp"
+                android:paddingStart="@dimen/_14sdp"
+                android:paddingEnd="@dimen/_14sdp"
                 android:singleLine="true"
-                android:textColor="#222222"
-                android:textColorHint="#777777" />
+                android:textColor="@color/color_text_primary"
+                android:textColorHint="@color/color_text_hint"
+                android:textSize="@dimen/_14ssp" />
 
         </androidx.cardview.widget.CardView>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="@dimen/_18sdp"
             android:text="Select or Type Issue"
-            android:textColor="#222222"
-            android:textSize="16sp"
+            android:textColor="@color/color_text_primary"
+            android:textSize="@dimen/_15ssp"
             android:textStyle="bold" />
 
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:layout_marginTop="5dp"
-            app:cardCornerRadius="@dimen/_10sdp"
-            app:cardElevation="@dimen/_5sdp">
+            android:layout_height="@dimen/_54sdp"
+            android:layout_marginTop="@dimen/_7sdp"
+            app:cardBackgroundColor="@color/color_surface"
+            app:cardCornerRadius="@dimen/card_radius"
+            app:cardElevation="@dimen/_2sdp">
 
             <AutoCompleteTextView
                 android:id="@+id/etServiceIssue"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:background="#FFFFFF"
+                android:background="@drawable/bg_app_input"
                 android:gravity="center_vertical"
                 android:hint="Type or select your issue"
                 android:inputType="textCapSentences"
-                android:paddingStart="12dp"
-                android:paddingEnd="12dp"
+                android:paddingStart="@dimen/_14sdp"
+                android:paddingEnd="@dimen/_14sdp"
                 android:singleLine="true"
-                android:textColor="#222222"
-                android:textColorHint="#777777" />
+                android:textColor="@color/color_text_primary"
+                android:textColorHint="@color/color_text_hint"
+                android:textSize="@dimen/_14ssp" />
 
         </androidx.cardview.widget.CardView>
 
@@ -124,7 +138,7 @@
             android:id="@+id/layoutPreferredSchedule"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
+            android:layout_marginTop="@dimen/_18sdp"
             android:orientation="vertical"
             android:visibility="gone">
 
@@ -132,39 +146,41 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Preferred Booking Schedule"
-                android:textColor="#222222"
-                android:textSize="17sp"
+                android:textColor="@color/color_text_primary"
+                android:textSize="@dimen/_16ssp"
                 android:textStyle="bold" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
+                android:layout_marginTop="@dimen/_5sdp"
                 android:text="Select your preferred date and time for this service."
-                android:textColor="#666666"
-                android:textSize="13sp" />
+                android:textColor="@color/color_text_secondary"
+                android:textSize="@dimen/_12ssp" />
 
             <Button
                 android:id="@+id/btnPreferredDate"
                 android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:layout_marginTop="10dp"
-                android:backgroundTint="#FFFFFF"
+                android:layout_height="@dimen/_50sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:background="@drawable/bg_app_button_outline"
+                app:backgroundTint="@null"
                 android:text="Select Preferred Date"
                 android:textAllCaps="false"
-                android:textColor="#B00000"
-                android:textSize="15sp" />
+                android:textColor="@color/color_primary"
+                android:textSize="@dimen/_14ssp" />
 
             <Button
                 android:id="@+id/btnPreferredTime"
                 android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:layout_marginTop="8dp"
-                android:backgroundTint="#FFFFFF"
+                android:layout_height="@dimen/_50sdp"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:background="@drawable/bg_app_button_outline"
+                app:backgroundTint="@null"
                 android:text="Select Preferred Time"
                 android:textAllCaps="false"
-                android:textColor="#B00000"
-                android:textSize="15sp" />
+                android:textColor="@color/color_primary"
+                android:textSize="@dimen/_14ssp" />
 
         </LinearLayout>
 
@@ -172,55 +188,62 @@
             android:id="@+id/layoutFuelOptions"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_14sdp"
             android:orientation="vertical"
             android:visibility="gone">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
                 android:text="Select Fuel Type"
-                android:textColor="?android:attr/textColorPrimary"
-                android:textSize="16sp"
+                android:textColor="@color/color_text_primary"
+                android:textSize="@dimen/_15ssp"
                 android:textStyle="bold" />
 
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
-                app:cardCornerRadius="@dimen/_10sdp"
-                app:cardElevation="@dimen/_5sdp">
+                android:layout_height="@dimen/_50sdp"
+                android:layout_marginTop="@dimen/_7sdp"
+                app:cardBackgroundColor="@color/color_surface"
+                app:cardCornerRadius="@dimen/card_radius"
+                app:cardElevation="@dimen/_2sdp">
 
                 <Spinner
                     android:id="@+id/spinnerFuelType"
                     android:layout_width="match_parent"
-                    android:layout_height="50dp"
-                    android:entries="@array/fuel_types" />
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_app_input"
+                    android:entries="@array/fuel_types"
+                    android:paddingStart="@dimen/_10sdp"
+                    android:paddingEnd="@dimen/_10sdp" />
 
             </androidx.cardview.widget.CardView>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="@dimen/_14sdp"
                 android:text="Select Quantity (Litres)"
-                android:textColor="?android:attr/textColorPrimary"
-                android:textSize="16sp"
+                android:textColor="@color/color_text_primary"
+                android:textSize="@dimen/_15ssp"
                 android:textStyle="bold" />
 
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
-                android:layout_marginBottom="5dp"
-                app:cardCornerRadius="@dimen/_10sdp"
-                app:cardElevation="@dimen/_5sdp">
+                android:layout_height="@dimen/_50sdp"
+                android:layout_marginTop="@dimen/_7sdp"
+                app:cardBackgroundColor="@color/color_surface"
+                app:cardCornerRadius="@dimen/card_radius"
+                app:cardElevation="@dimen/_2sdp">
 
                 <Spinner
                     android:id="@+id/spinnerFuelQuantity"
                     android:layout_width="match_parent"
-                    android:layout_height="50dp"
-                    android:entries="@array/fuel_quantities" />
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_app_input"
+                    android:entries="@array/fuel_quantities"
+                    android:paddingStart="@dimen/_10sdp"
+                    android:paddingEnd="@dimen/_10sdp" />
 
             </androidx.cardview.widget.CardView>
 
@@ -229,19 +252,20 @@
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
-            app:cardCornerRadius="@dimen/_10sdp"
-            app:cardElevation="@dimen/_5sdp">
+            android:layout_marginTop="@dimen/_18sdp"
+            app:cardBackgroundColor="@color/color_surface"
+            app:cardCornerRadius="@dimen/card_radius"
+            app:cardElevation="@dimen/_2sdp">
 
             <TextView
                 android:id="@+id/tvEstimatedPrice"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="#FFF3E0"
-                android:padding="16dp"
+                android:background="@drawable/bg_app_icon_container"
+                android:padding="@dimen/_16sdp"
                 android:text="Estimated Price: ₹500"
-                android:textColor="#B00000"
-                android:textSize="18sp"
+                android:textColor="@color/color_primary"
+                android:textSize="@dimen/_17ssp"
                 android:textStyle="bold" />
 
         </androidx.cardview.widget.CardView>
@@ -249,80 +273,83 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="17dp"
-            android:layout_marginBottom="8dp"
+            android:layout_marginTop="@dimen/_18sdp"
+            android:layout_marginBottom="@dimen/_8sdp"
             android:text="Current Location"
-            android:textColor="#222222"
-            android:textSize="16sp"
+            android:textColor="@color/color_text_primary"
+            android:textSize="@dimen/_15ssp"
             android:textStyle="bold" />
 
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardCornerRadius="@dimen/_10sdp"
-            app:cardElevation="@dimen/_5sdp">
+            app:cardBackgroundColor="@color/color_surface"
+            app:cardCornerRadius="@dimen/card_radius"
+            app:cardElevation="@dimen/_2sdp">
 
             <EditText
                 android:id="@+id/etServiceLocation"
                 android:layout_width="match_parent"
-                android:layout_height="100dp"
-                android:background="#FFFFFF"
+                android:layout_height="@dimen/_100sdp"
+                android:background="@drawable/bg_app_input"
                 android:gravity="top|start"
                 android:hint="Enter your current location or address"
                 android:inputType="textPostalAddress|textMultiLine"
-                android:padding="12dp"
-                android:textColor="#222222"
-                android:textColorHint="#777777" />
+                android:padding="@dimen/_14sdp"
+                android:textColor="@color/color_text_primary"
+                android:textColorHint="@color/color_text_hint"
+                android:textSize="@dimen/_14ssp" />
 
         </androidx.cardview.widget.CardView>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
-            android:layout_marginBottom="8dp"
+            android:layout_marginTop="@dimen/_18sdp"
+            android:layout_marginBottom="@dimen/_8sdp"
             android:text="Booking Notes (Optional)"
-            android:textColor="#222222"
-            android:textSize="16sp"
+            android:textColor="@color/color_text_primary"
+            android:textSize="@dimen/_15ssp"
             android:textStyle="bold" />
 
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardCornerRadius="@dimen/_10sdp"
-            app:cardElevation="@dimen/_5sdp">
+            app:cardBackgroundColor="@color/color_surface"
+            app:cardCornerRadius="@dimen/card_radius"
+            app:cardElevation="@dimen/_2sdp">
 
             <EditText
                 android:id="@+id/etBookingNotes"
                 android:layout_width="match_parent"
-                android:layout_height="110dp"
-                android:background="#FFFFFF"
+                android:layout_height="@dimen/_110sdp"
+                android:background="@drawable/bg_app_input"
                 android:gravity="top|start"
                 android:hint="Add any special instructions (e.g. Check brakes, inspect battery...)"
                 android:inputType="textCapSentences|textMultiLine"
                 android:maxLength="500"
                 android:minLines="3"
-                android:padding="12dp"
+                android:padding="@dimen/_14sdp"
                 android:scrollbars="vertical"
-                android:textColor="#222222"
-                android:textColorHint="#777777" />
+                android:textColor="@color/color_text_primary"
+                android:textColorHint="@color/color_text_hint"
+                android:textSize="@dimen/_14ssp" />
 
         </androidx.cardview.widget.CardView>
 
         <Button
             android:id="@+id/btnSubmitServiceRequest"
             android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:layout_marginTop="28dp"
-            android:layout_marginBottom="24dp"
-            android:background="@drawable/bg_login_btn"
+            android:layout_height="@dimen/_54sdp"
+            android:layout_marginTop="@dimen/_24sdp"
+            android:layout_marginBottom="@dimen/_20sdp"
+            android:background="@drawable/bg_app_button_primary"
             app:backgroundTint="@null"
             android:text="Submit Request"
             android:textAllCaps="false"
-            android:textColor="#FFFFFF"
-            android:textSize="17sp"
+            android:textColor="@color/color_on_primary"
+            android:textSize="@dimen/_16ssp"
             android:textStyle="bold" />
 
     </LinearLayout>
-
 </ScrollView>

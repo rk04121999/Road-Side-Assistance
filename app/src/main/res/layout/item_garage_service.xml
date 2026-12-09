@@ -4,44 +4,17 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:fitsSystemWindows="true"
-    android:layout_marginBottom="8dp"
-    app:cardCornerRadius="14dp"
-    app:cardElevation="4dp"
+    android:layout_marginBottom="@dimen/_10sdp"
+    app:cardBackgroundColor="@color/color_surface"
+    app:cardCornerRadius="@dimen/_16sdp"
+    app:cardElevation="@dimen/_3sdp"
     app:cardUseCompatPadding="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="12dp">
-
-        <TextView
-            android:id="@+id/tvGarageName"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:ellipsize="end"
-            android:maxLines="1"
-            android:textColor="?android:attr/textColorPrimary"
-            android:textSize="17sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/tvGarageAddress"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:maxLines="2"
-            android:textColor="?android:attr/textColorSecondary"
-            android:textSize="12sp" />
-
-        <TextView
-            android:id="@+id/tvGaragePhone"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:layout_marginBottom="10dp"
-            android:textColor="?android:attr/textColorSecondary"
-            android:textSize="13sp" />
+        android:padding="@dimen/_14sdp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -49,30 +22,154 @@
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
+            <LinearLayout
+                android:layout_width="@dimen/_48sdp"
+                android:layout_height="@dimen/_48sdp"
+                android:background="@drawable/bg_app_icon_container"
+                android:gravity="center">
+
+                <ImageView
+                    android:layout_width="@dimen/_27sdp"
+                    android:layout_height="@dimen/_27sdp"
+                    android:contentDescription="Garage"
+                    android:src="@drawable/ic_business"
+                    app:tint="@color/color_primary" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_12sdp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvGarageName"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="Garage Name"
+                    android:textColor="@color/color_text_primary"
+                    android:textSize="@dimen/_16ssp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_4sdp"
+                    android:text="Roadside Assistance"
+                    android:textColor="@color/color_primary"
+                    android:textSize="@dimen/_11ssp"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="@dimen/_14sdp"
+            android:layout_marginBottom="@dimen/_10sdp"
+            android:background="@color/color_divider" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="top"
+            android:orientation="horizontal"
+            android:paddingVertical="@dimen/_6sdp">
+
+            <ImageView
+                android:layout_width="@dimen/_19sdp"
+                android:layout_height="@dimen/_19sdp"
+                android:contentDescription="Address"
+                android:src="@drawable/ic_location"
+                app:tint="@color/color_primary" />
+
+            <TextView
+                android:id="@+id/tvGarageAddress"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:layout_weight="1"
+                android:maxLines="3"
+                android:text="Garage Address"
+                android:textColor="@color/color_text_secondary"
+                android:textSize="@dimen/_12ssp"
+                android:lineSpacingExtra="@dimen/_2sdp" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingVertical="@dimen/_6sdp">
+
+            <ImageView
+                android:layout_width="@dimen/_19sdp"
+                android:layout_height="@dimen/_19sdp"
+                android:contentDescription="Phone"
+                android:src="@drawable/ic_phone"
+                app:tint="@color/color_primary" />
+
+            <TextView
+                android:id="@+id/tvGaragePhone"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:layout_weight="1"
+                android:text="Phone Number"
+                android:textColor="@color/color_text_primary"
+                android:textSize="@dimen/_13ssp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_14sdp"
+            android:orientation="horizontal">
+
             <Button
                 android:id="@+id/btnGarageCall"
                 android:layout_width="0dp"
-                android:layout_height="45dp"
+                android:layout_height="@dimen/_44sdp"
                 android:layout_weight="1"
-                android:background="@drawable/bg_login_btn"
+                android:background="@drawable/bg_app_button_primary"
+                app:backgroundTint="@null"
+                android:drawableStart="@drawable/ic_phone"
+                app:drawableTint="@color/color_on_primary"
+                android:drawablePadding="@dimen/_5sdp"
+                android:gravity="center"
                 android:text="Call"
-                android:textStyle="bold"
                 android:textAllCaps="false"
-                android:textColor="#FFFFFF"
-                app:backgroundTint="@null" />
+                android:textColor="@color/color_on_primary"
+                android:textSize="@dimen/_13ssp"
+                android:textStyle="bold" />
 
             <Button
                 android:id="@+id/btnGarageNavigate"
                 android:layout_width="0dp"
-                android:layout_height="45dp"
-                android:layout_marginStart="8dp"
+                android:layout_height="@dimen/_44sdp"
+                android:layout_marginStart="@dimen/_9sdp"
                 android:layout_weight="1"
-                android:background="@drawable/bg_signup_btn"
+                android:background="@drawable/bg_app_button_outline"
+                app:backgroundTint="@null"
+                android:drawableStart="@drawable/ic_location"
+                app:drawableTint="@color/color_primary"
+                android:drawablePadding="@dimen/_5sdp"
+                android:gravity="center"
                 android:text="Navigate"
-                android:textStyle="bold"
                 android:textAllCaps="false"
-                android:textColor="#FFFFFF"
-                app:backgroundTint="@null" />
+                android:textColor="@color/color_primary"
+                android:textSize="@dimen/_13ssp"
+                android:textStyle="bold" />
 
         </LinearLayout>
 

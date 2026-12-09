@@ -1,21 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/cardTechnicianJob"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:fitsSystemWindows="true"
-    android:layout_marginBottom="10dp"
-    app:cardBackgroundColor="#FFFFFF"
-    app:cardCornerRadius="14dp"
-    app:cardElevation="4dp"
+    android:layout_marginBottom="@dimen/_12sdp"
+    app:cardBackgroundColor="@color/color_surface"
+    app:cardCornerRadius="@dimen/_18sdp"
+    app:cardElevation="@dimen/_4sdp"
     app:cardUseCompatPadding="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="14dp">
+        android:padding="@dimen/_15sdp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -23,91 +24,137 @@
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <TextView
-                android:id="@+id/tvJobService"
+            <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:ellipsize="end"
-                android:maxLines="2"
-                android:text="Service Request"
-                android:textColor="#172317"
-                android:textSize="17sp"
-                android:textStyle="bold" />
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="SERVICE JOB"
+                    android:textColor="@color/color_primary"
+                    android:textSize="@dimen/_9ssp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvJobService"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:ellipsize="end"
+                    android:maxLines="2"
+                    android:text="Service Request"
+                    android:textColor="@color/color_text_primary"
+                    android:textSize="@dimen/_16ssp"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/tvJobStatus"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:background="@drawable/bg_app_icon_container"
+                android:gravity="center"
+                android:paddingStart="@dimen/_11sdp"
+                android:paddingEnd="@dimen/_11sdp"
+                android:paddingTop="@dimen/_7sdp"
+                android:paddingBottom="@dimen/_7sdp"
                 android:text="Assigned"
-                android:textColor="#E6A000"
-                android:textSize="13sp"
+                android:textColor="@color/color_primary"
+                android:textSize="@dimen/_11ssp"
                 android:textStyle="bold" />
 
         </LinearLayout>
 
         <View
             android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:layout_marginTop="10dp"
-            android:layout_marginBottom="8dp"
-            android:background="#EEEEEE" />
+            android:layout_height="@dimen/_1sdp"
+            android:layout_marginTop="@dimen/_13sdp"
+            android:layout_marginBottom="@dimen/_12sdp"
+            android:background="@color/color_divider" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="JOB DETAILS"
+            android:textColor="@color/color_text_secondary"
+            android:textSize="@dimen/_10ssp"
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/tvJobVehicle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_11sdp"
             android:text="Vehicle: Car"
-            android:textColor="#555555"
-            android:textSize="13sp" />
+            android:textColor="@color/color_text_primary"
+            android:textSize="@dimen/_13ssp" />
 
         <TextView
             android:id="@+id/tvJobIssue"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
+            android:layout_marginTop="@dimen/_9sdp"
             android:text="Issue: Engine problem"
-            android:textColor="#555555"
-            android:textSize="13sp" />
+            android:textColor="@color/color_text_primary"
+            android:textSize="@dimen/_13ssp" />
 
         <TextView
             android:id="@+id/tvJobLocation"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
+            android:layout_marginTop="@dimen/_9sdp"
             android:text="Location: Ahmedabad"
-            android:textColor="#555555"
-            android:textSize="13sp" />
+            android:textColor="@color/color_text_primary"
+            android:textSize="@dimen/_13ssp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_1sdp"
+            android:layout_marginTop="@dimen/_13sdp"
+            android:layout_marginBottom="@dimen/_12sdp"
+            android:background="@color/color_divider" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="CUSTOMER DETAILS"
+            android:textColor="@color/color_text_secondary"
+            android:textSize="@dimen/_10ssp"
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/tvJobCustomer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
+            android:layout_marginTop="@dimen/_11sdp"
             android:text="Customer: Customer Name"
-            android:textColor="#555555"
-            android:textSize="13sp" />
+            android:textColor="@color/color_text_primary"
+            android:textSize="@dimen/_13ssp" />
 
         <TextView
             android:id="@+id/tvJobPhone"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
+            android:layout_marginTop="@dimen/_9sdp"
             android:text="Phone: 9876543210"
-            android:textColor="#555555"
-            android:textSize="13sp" />
+            android:textColor="@color/color_text_primary"
+            android:textSize="@dimen/_13ssp" />
 
         <Button
             android:id="@+id/btnJobAction"
             android:layout_width="match_parent"
-            android:layout_height="44dp"
-            android:layout_marginTop="13dp"
-            android:background="@drawable/bg_login_btn"
+            android:layout_height="@dimen/_46sdp"
+            android:layout_marginTop="@dimen/_17sdp"
+            android:background="@drawable/bg_app_button_primary"
             android:text="Review Job"
             android:textAllCaps="false"
-            android:textColor="#FFFFFF"
-            android:textSize="14sp"
+            android:textColor="@color/color_on_primary"
+            android:textSize="@dimen/_13ssp"
             android:textStyle="bold"
             app:backgroundTint="@null" />
 

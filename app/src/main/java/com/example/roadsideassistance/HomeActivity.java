@@ -1,20 +1,22 @@
-
 package com.example.roadsideassistance;
 
 import android.content.Intent;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FieldValue;
@@ -26,12 +28,12 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 import java.util.Map;
+import java.util.Set;
 
 public class HomeActivity extends AppCompatActivity {
 
-    BottomNavigationView bottomNavigationView;
+    LinearLayout bottomNavigationView;
 
     RecyclerView rvGarageServices;
     RecyclerView rvAvailableMechanics;
@@ -47,7 +49,6 @@ public class HomeActivity extends AppCompatActivity {
 
     View cardRegisterServiceProvider;
     View layoutUpcomingBookings;
-
 
     private RecyclerView rvServiceProviders;
     private TextView tvServiceProvidersMessage;
@@ -191,26 +192,81 @@ public class HomeActivity extends AppCompatActivity {
         loadHomeFavoriteIds();
         loadUpcomingBookings();
 
+        setupCustomBottomNavigation();
+    }
+
+    private void setupCustomBottomNavigation() {
+
         bottomNavigationView = findViewById(R.id.bottomNavigation);
 
-        bottomNavigationView.setOnItemSelectedListener(item -> {
-            int id = item.getItemId();
+        LinearLayout navHome = findViewById(R.id.nav_home);
+        LinearLayout navServices = findViewById(R.id.nav_services);
+        LinearLayout navRequests = findViewById(R.id.nav_requests);
+        LinearLayout navProfile = findViewById(R.id.nav_profile);
 
-            if (id == R.id.nav_home) {
-                return true;
-            } else if (id == R.id.nav_services) {
-                startActivity(new Intent(HomeActivity.this, ServicesActivity.class));
-                return true;
-            } else if (id == R.id.nav_requests) {
-                startActivity(new Intent(HomeActivity.this, My_Requests_Activity.class));
-                return true;
-            } else if (id == R.id.nav_profile) {
-                startActivity(new Intent(HomeActivity.this, Profile_Activity.class));
-                return true;
+        selectBottomNavigationItem(navHome);
+
+        navHome.setOnClickListener(v -> {
+            selectBottomNavigationItem(navHome);
+        });
+
+        navServices.setOnClickListener(v -> {
+            selectBottomNavigationItem(navServices);
+            startActivity(new Intent(HomeActivity.this, ServicesActivity.class));
+        });
+
+        navRequests.setOnClickListener(v -> {
+            selectBottomNavigationItem(navRequests);
+            startActivity(new Intent(HomeActivity.this, My_Requests_Activity.class));
+        });
+
+        navProfile.setOnClickListener(v -> {
+            selectBottomNavigationItem(navProfile);
+            startActivity(new Intent(HomeActivity.this, Profile_Activity.class));
+        });
+    }
+
+    private void selectBottomNavigationItem(LinearLayout selectedItem) {
+
+        int[] navigationIds = {
+                R.id.nav_home,
+                R.id.nav_services,
+                R.id.nav_requests,
+                R.id.nav_profile
+        };
+
+        int selectedColor = ContextCompat.getColor(this, R.color.color_primary);
+        int normalColor = ContextCompat.getColor(this, R.color.color_text_secondary);
+        int selectedBackground = ContextCompat.getColor(this, R.color.color_primary_light);
+
+        for (int id : navigationIds) {
+
+            LinearLayout item = findViewById(id);
+
+            if (item == null || item.getChildCount() < 2) {
+                continue;
             }
 
-            return false;
-        });
+            boolean isSelected = item == selectedItem;
+
+            ImageView icon = (ImageView) item.getChildAt(0);
+            TextView label = (TextView) item.getChildAt(1);
+
+            int color = isSelected ? selectedColor : normalColor;
+
+            icon.setColorFilter(color);
+            label.setTextColor(color);
+            label.setTypeface(null, isSelected ? android.graphics.Typeface.BOLD
+                    : android.graphics.Typeface.NORMAL);
+
+            GradientDrawable background = new GradientDrawable();
+            background.setShape(GradientDrawable.RECTANGLE);
+            background.setCornerRadius(getResources().getDimension(R.dimen.card_radius));
+            background.setColor(isSelected ? selectedBackground
+                    : android.graphics.Color.TRANSPARENT);
+
+            item.setBackground(background);
+        }
     }
 
     private void loadProviderStatus() {
@@ -604,6 +660,7 @@ public class HomeActivity extends AppCompatActivity {
         if (providerListener != null) {
             providerListener.remove();
         }
+
         if (serviceProviderListener != null) {
             serviceProviderListener.remove();
         }

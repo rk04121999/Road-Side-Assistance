@@ -1,19 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:layout_marginEnd="10dp"
+    android:layout_height="@dimen/_270sdp"
+    android:layout_marginEnd="@dimen/_10sdp"
+    android:layout_marginBottom="@dimen/_10sdp"
     android:fitsSystemWindows="true"
-    app:cardCornerRadius="14dp"
-    app:cardElevation="4dp"
+    app:cardBackgroundColor="@color/color_surface"
+    app:cardCornerRadius="@dimen/_16sdp"
+    app:cardElevation="@dimen/_3sdp"
     app:cardUseCompatPadding="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="12dp">
+        android:padding="@dimen/_14sdp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -21,111 +24,147 @@
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <TextView
-                android:id="@+id/tvMechanicName"
+            <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:ellipsize="end"
-                android:maxLines="1"
-                android:text="Mechanic Name"
-                android:textColor="?android:attr/textColorPrimary"
-                android:textSize="17sp"
-                android:textStyle="bold" />
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvMechanicName"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="Mechanic Name"
+                    android:textColor="@color/color_text_primary"
+                    android:textSize="@dimen/_16ssp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvSpecialization"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_4sdp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="Car Repair"
+                    android:textColor="@color/color_text_secondary"
+                    android:textSize="@dimen/_12ssp" />
+
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/tvMechanicRating"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_6sdp"
+                android:background="@drawable/bg_app_icon_container"
+                android:gravity="center"
+                android:paddingStart="@dimen/_9sdp"
+                android:paddingEnd="@dimen/_9sdp"
+                android:paddingTop="@dimen/_6sdp"
+                android:paddingBottom="@dimen/_6sdp"
                 android:text="★ 4.8"
-                android:textColor="#E6A000"
-                android:textSize="14sp"
+                android:textColor="@color/color_primary"
+                android:textSize="@dimen/_12ssp"
                 android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/tvFavorite"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
+                android:layout_width="@dimen/_38sdp"
+                android:layout_height="@dimen/_38sdp"
+                android:layout_marginStart="@dimen/_5sdp"
                 android:clickable="true"
                 android:focusable="true"
                 android:gravity="center"
                 android:text="♡"
-                android:textColor="#777777"
-                android:textSize="26sp" />
+                android:textColor="@color/color_text_secondary"
+                android:textSize="@dimen/_27ssp" />
 
         </LinearLayout>
 
-        <TextView
-            android:id="@+id/tvSpecialization"
+        <View
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:ellipsize="end"
-            android:maxLines="1"
-            android:text="Car Repair"
-            android:textColor="?android:attr/textColorSecondary"
-            android:textSize="14sp" />
+            android:layout_height="@dimen/_1sdp"
+            android:layout_marginTop="@dimen/_12sdp"
+            android:background="@color/color_divider" />
 
-        <TextView
-            android:id="@+id/tvExperience"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
-            android:text="Experience: 5 years"
-            android:textColor="?android:attr/textColorSecondary"
-            android:textSize="13sp" />
+            android:layout_marginTop="@dimen/_12sdp"
+            android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/tvMechanicVehicle"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
-            android:ellipsize="end"
-            android:maxLines="1"
-            android:text="Vehicle: Mobile Service Van"
-            android:textColor="?android:attr/textColorSecondary"
-            android:textSize="13sp" />
+            <TextView
+                android:id="@+id/tvExperience"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Experience: 5 years"
+                android:textColor="@color/color_text_primary"
+                android:textSize="@dimen/_12ssp" />
+
+            <TextView
+                android:id="@+id/tvMechanicVehicle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_9sdp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Vehicle: Mobile Service Van"
+                android:textColor="@color/color_text_primary"
+                android:textSize="@dimen/_12ssp" />
+
+        </LinearLayout>
 
         <TextView
             android:id="@+id/tvMechanicAvailability"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="@dimen/_13sdp"
+            android:background="@drawable/bg_app_icon_container"
+            android:gravity="center"
+            android:paddingStart="@dimen/_12sdp"
+            android:paddingEnd="@dimen/_12sdp"
+            android:paddingTop="@dimen/_6sdp"
+            android:paddingBottom="@dimen/_6sdp"
             android:text="Available"
-            android:textColor="#198754"
-            android:textSize="13sp"
+            android:textColor="@color/color_primary"
+            android:textSize="@dimen/_11ssp"
             android:textStyle="bold" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="@dimen/_15sdp"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
             <Button
                 android:id="@+id/btnContactMechanic"
                 android:layout_width="0dp"
-                android:layout_height="42dp"
+                android:layout_height="@dimen/_42sdp"
                 android:layout_weight="1"
-                android:background="@drawable/bg_login_btn"
+                android:background="@drawable/bg_app_button_primary"
                 android:text="Call"
                 android:textAllCaps="false"
-                android:textColor="#FFFFFF"
-                android:textSize="13sp"
+                android:textColor="@color/color_on_primary"
+                android:textSize="@dimen/_12ssp"
+                android:textStyle="bold"
                 app:backgroundTint="@null" />
 
             <Button
                 android:id="@+id/btnNavigateMechanic"
                 android:layout_width="0dp"
-                android:layout_height="42dp"
-                android:layout_marginStart="8dp"
+                android:layout_height="@dimen/_42sdp"
+                android:layout_marginStart="@dimen/_9sdp"
                 android:layout_weight="1"
-                android:background="@drawable/bg_signup_btn"
+                android:background="@drawable/bg_app_button_outline"
                 android:text="Navigate"
                 android:textAllCaps="false"
-                android:textColor="#FFFFFF"
-                android:textSize="13sp"
+                android:textColor="@color/color_primary"
+                android:textSize="@dimen/_12ssp"
+                android:textStyle="bold"
                 app:backgroundTint="@null" />
 
         </LinearLayout>

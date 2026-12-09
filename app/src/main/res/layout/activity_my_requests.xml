@@ -1,87 +1,189 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:fitsSystemWindows="true"
-    android:background="#F5F5F5"
-    android:padding="16dp">
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/_45sdp"
-        android:layout_marginTop="@dimen/_15sdp"
-        android:background="@drawable/bg_service_red_gradient"
-        android:gravity="center"
-        android:text="My Requests"
-        android:textColor="#FFFFFF"
-        android:textSize="23sp"
-        android:textStyle="bold" />
-
-    <Spinner
-        android:id="@+id/spinnerRequestStatus"
-        android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:layout_marginTop="12dp"
-        android:background="#FFFFFF"
-        android:paddingStart="12dp"
-        android:paddingEnd="12dp"
-        android:spinnerMode="dropdown" />
+    android:background="@drawable/bg_app_screen"
+    android:padding="@dimen/_14sdp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
         android:orientation="horizontal"
-        android:gravity="center_vertical">
+        android:gravity="center_vertical"
+        android:background="@drawable/bg_app_button_primary"
+        android:padding="@dimen/_16sdp">
 
-        <Button
-            android:id="@+id/btnFromDate"
-            android:layout_width="0dp"
-            android:layout_height="48dp"
-            android:layout_weight="1"
-            android:layout_marginEnd="4dp"
-            android:backgroundTint="#198754"
-            android:text="From Date"
-            android:textAllCaps="false"
-            android:textSize="12sp"
-            android:textColor="#FFFFFF" />
+        <ImageView
+            android:layout_width="@dimen/_38sdp"
+            android:layout_height="@dimen/_38sdp"
+            android:src="@android:drawable/ic_menu_agenda"
+            app:tint="@color/color_on_primary"
+            android:contentDescription="My requests" />
 
-        <Button
-            android:id="@+id/btnToDate"
+        <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="48dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_12sdp"
             android:layout_weight="1"
-            android:layout_marginStart="4dp"
-            android:backgroundTint="#198754"
-            android:text="To Date"
-            android:textAllCaps="false"
-            android:textSize="12sp"
-            android:textColor="#FFFFFF" />
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="My Requests"
+                android:textColor="@color/color_on_primary"
+                android:textSize="@dimen/_20ssp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_3sdp"
+                android:text="Track and manage your service bookings"
+                android:textColor="@color/color_on_primary"
+                android:alpha="0.85"
+                android:textSize="@dimen/_11ssp" />
+
+        </LinearLayout>
 
     </LinearLayout>
 
-    <Button
-        android:id="@+id/btnClearDateFilter"
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="44dp"
-        android:layout_marginTop="4dp"
-        android:backgroundTint="#555555"
-        android:text="Clear Date Filter"
-        android:textAllCaps="false"
-        android:textColor="#FFFFFF" />
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_12sdp"
+        android:orientation="vertical">
+
+        <Button
+            android:id="@+id/btnToggleFilters"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_44sdp"
+            android:background="@drawable/bg_app_button_outline"
+            app:backgroundTint="@null"
+            android:text="FILTER REQUESTS  ▼"
+            android:textAllCaps="false"
+            android:textColor="@color/color_primary"
+            android:textSize="@dimen/_13ssp"
+            android:textStyle="bold" />
+
+        <ScrollView
+            android:id="@+id/scrollRequestFilters"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:fillViewport="false"
+            android:scrollbars="vertical"
+            android:visibility="gone">
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/color_surface"
+                app:cardCornerRadius="@dimen/_12sdp"
+                app:cardElevation="@dimen/_2sdp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/_12sdp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Filter Requests"
+                        android:textColor="@color/color_text_primary"
+                        android:textSize="@dimen/_14ssp"
+                        android:textStyle="bold" />
+
+                    <Spinner
+                        android:id="@+id/spinnerRequestStatus"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/_46sdp"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:background="@drawable/bg_app_input"
+                        android:paddingStart="@dimen/_12sdp"
+                        android:paddingEnd="@dimen/_12sdp"
+                        android:spinnerMode="dropdown" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_14sdp"
+                        android:text="Filter by Date"
+                        android:textColor="@color/color_text_primary"
+                        android:textSize="@dimen/_12ssp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_8sdp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <Button
+                            android:id="@+id/btnFromDate"
+                            android:layout_width="0dp"
+                            android:layout_height="@dimen/_44sdp"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="@dimen/_5sdp"
+                            android:background="@drawable/bg_app_button_outline"
+                            app:backgroundTint="@null"
+                            android:text="From Date"
+                            android:textAllCaps="false"
+                            android:textSize="@dimen/_11ssp"
+                            android:textColor="@color/color_primary" />
+
+                        <Button
+                            android:id="@+id/btnToDate"
+                            android:layout_width="0dp"
+                            android:layout_height="@dimen/_44sdp"
+                            android:layout_weight="1"
+                            android:layout_marginStart="@dimen/_5sdp"
+                            android:background="@drawable/bg_app_button_outline"
+                            app:backgroundTint="@null"
+                            android:text="To Date"
+                            android:textAllCaps="false"
+                            android:textSize="@dimen/_11ssp"
+                            android:textColor="@color/color_primary" />
+
+                    </LinearLayout>
+
+                    <Button
+                        android:id="@+id/btnClearDateFilter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/_40sdp"
+                        android:layout_marginTop="@dimen/_8sdp"
+                        android:background="@drawable/bg_app_button_primary"
+                        app:backgroundTint="@null"
+                        android:text="Clear Date Filter"
+                        android:textAllCaps="false"
+                        android:textColor="@color/color_on_primary"
+                        android:textSize="@dimen/_12ssp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+            </androidx.cardview.widget.CardView>
+        </ScrollView>
+
+    </LinearLayout>
 
     <TextView
         android:id="@+id/tvRequestsMessage"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
+        android:layout_marginTop="@dimen/_8sdp"
         android:gravity="center"
-        android:padding="10dp"
+        android:padding="@dimen/_8sdp"
         android:text="Loading your requests..."
-        android:textColor="#555555"
-        android:textSize="14sp" />
+        android:textColor="@color/color_text_secondary"
+        android:textSize="@dimen/_12ssp" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerMyRequests"
@@ -89,7 +191,7 @@
         android:layout_height="0dp"
         android:layout_weight="1"
         android:clipToPadding="false"
-        android:paddingTop="8dp"
-        android:paddingBottom="8dp" />
+        android:paddingTop="@dimen/_6sdp"
+        android:paddingBottom="@dimen/_8sdp" />
 
 </LinearLayout>

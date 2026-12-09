@@ -1,36 +1,103 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fitsSystemWindows="true"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:background="@drawable/bg_app_screen"
+    android:padding="@dimen/_16sdp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/bg_app_button_primary"
+        android:padding="@dimen/_20sdp">
+
+        <ImageView
+            android:layout_width="@dimen/_44sdp"
+            android:layout_height="@dimen/_44sdp"
+            android:src="@android:drawable/btn_star_big_on"
+            app:tint="@color/color_on_primary"
+            android:contentDescription="Favorite mechanics" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_12sdp"
+            android:text="My Favorite Mechanics"
+            android:textColor="@color/color_on_primary"
+            android:textSize="@dimen/_21ssp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:text="Quickly find and connect with your preferred mechanics"
+            android:textColor="@color/color_on_primary"
+            android:alpha="0.85"
+            android:textSize="@dimen/_12ssp" />
+
+    </LinearLayout>
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_16sdp"
+        app:cardBackgroundColor="@color/color_surface"
+        app:cardCornerRadius="@dimen/_12sdp"
+        app:cardElevation="@dimen/_2sdp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:padding="@dimen/_14sdp">
+
+            <ImageView
+                android:layout_width="@dimen/_36sdp"
+                android:layout_height="@dimen/_36sdp"
+                android:background="@drawable/bg_app_icon_container"
+                android:padding="@dimen/_8sdp"
+                android:src="@android:drawable/btn_star_big_on"
+                app:tint="@color/color_primary"
+                android:contentDescription="Favorites status" />
+
+            <TextView
+                android:id="@+id/tvFavoritesMessage"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_12sdp"
+                android:layout_weight="1"
+                android:text="Loading favorites..."
+                android:textColor="@color/color_text_secondary"
+                android:textSize="@dimen/_13ssp" />
+
+        </LinearLayout>
+
+    </androidx.cardview.widget.CardView>
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="My Favorite Mechanics"
-        android:textColor="?android:attr/textColorPrimary"
-        android:textSize="24sp"
+        android:layout_marginTop="@dimen/_20sdp"
+        android:layout_marginBottom="@dimen/_10sdp"
+        android:text="Saved Mechanics"
+        android:textColor="@color/color_text_primary"
+        android:textSize="@dimen/_16ssp"
         android:textStyle="bold" />
-
-    <TextView
-        android:id="@+id/tvFavoritesMessage"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:text="Loading favorites..."
-        android:textColor="?android:attr/textColorSecondary"
-        android:textSize="14sp" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerFavorites"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="12dp"
         android:layout_weight="1"
         android:clipToPadding="false"
+        android:paddingBottom="@dimen/_8sdp"
         android:overScrollMode="never" />
 
 </LinearLayout>

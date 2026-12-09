@@ -4,479 +4,607 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fitsSystemWindows="true"
     android:orientation="vertical"
-    android:background="?attr/colorSurface">
-
-    <FrameLayout
-        android:id="@+id/profile_header_bg"
-        android:layout_width="match_parent"
-        android:layout_height="205dp"
-        android:background="?attr/colorPrimaryContainer">
-
-        <ImageView
-            android:id="@+id/imgProfile"
-            android:layout_width="88dp"
-            android:layout_height="88dp"
-            android:layout_gravity="top|center_horizontal"
-            android:layout_marginTop="25dp"
-            android:background="@drawable/profile_circle_bg"
-            android:backgroundTint="#22C013"
-            android:contentDescription="Profile Picture. Tap to upload, change or delete"
-            android:clickable="true"
-            android:focusable="true"
-            android:padding="18dp"
-            android:scaleType="centerInside"
-            android:src="@drawable/ic_profile" />
-
-        <TextView
-            android:id="@+id/txtProfileName"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_gravity="bottom"
-            android:layout_marginBottom="23dp"
-            android:gravity="center"
-            android:text="Welcome"
-            android:textColor="?attr/colorOnPrimaryContainer"
-            android:textSize="22sp"
-            android:textStyle="bold" />
-
-    </FrameLayout>
+    android:background="@drawable/bg_app_screen"
+    android:fitsSystemWindows="true">
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:clipToPadding="false"
+        android:layout_height="match_parent"
         android:fillViewport="true"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp"
-        android:paddingTop="18dp"
-        android:paddingBottom="20dp">
+        android:clipToPadding="false"
+        android:clipChildren="false"
+        android:paddingBottom="@dimen/_16sdp"
+        android:scrollbars="none">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:paddingBottom="@dimen/_24sdp">
 
-            <TextView
+            <FrameLayout
+                android:id="@+id/profile_header_bg"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Personal Information"
-                android:textColor="?attr/colorOnSurface"
-                android:textSize="19sp"
-                android:textStyle="bold"
-                android:layout_marginBottom="12dp" />
-
-            <androidx.cardview.widget.CardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:cardBackgroundColor="?attr/colorSurface"
-                app:cardCornerRadius="18dp"
-                app:cardElevation="4dp"
-                app:cardUseCompatPadding="true">
+                android:background="@drawable/bg_app_screen">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="16dp">
+                    android:gravity="center_horizontal"
+                    android:paddingStart="@dimen/_20sdp"
+                    android:paddingEnd="@dimen/_20sdp"
+                    android:paddingTop="@dimen/_20sdp"
+                    android:paddingBottom="@dimen/_24sdp">
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Full Name"
-                        android:textColor="?attr/colorOnSurfaceVariant"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
-
-                    <EditText
-                        android:id="@+id/name_profile"
-                        android:layout_width="match_parent"
-                        android:layout_height="50dp"
-                        android:layout_marginTop="5dp"
-                        android:backgroundTint="?attr/colorOutline"
-                        android:hint="Enter your full name"
-                        android:inputType="textPersonName|textCapWords"
-                        android:paddingStart="10dp"
-                        android:paddingEnd="10dp"
-                        android:textColor="?attr/colorOnSurface"
-                        android:textColorHint="?attr/colorOnSurfaceVariant"
-                        android:textSize="15sp" />
-
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:layout_marginTop="12dp"
-                        android:layout_marginBottom="12dp"
-                        android:background="?attr/colorSurfaceVariant" />
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Email Address"
-                        android:textColor="?attr/colorOnSurfaceVariant"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
-
-                    <EditText
-                        android:id="@+id/email_profile"
-                        android:layout_width="match_parent"
-                        android:layout_height="50dp"
-                        android:layout_marginTop="5dp"
-                        android:backgroundTint="?attr/colorOutline"
-                        android:hint="Your email address"
-                        android:inputType="textEmailAddress"
-                        android:paddingStart="10dp"
-                        android:paddingEnd="10dp"
-                        android:textColor="?attr/colorOnSurface"
-                        android:textColorHint="?attr/colorOnSurfaceVariant"
-                        android:textSize="15sp" />
-
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:layout_marginTop="12dp"
-                        android:layout_marginBottom="12dp"
-                        android:background="?attr/colorSurfaceVariant" />
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Contact Number"
-                        android:textColor="?attr/colorOnSurfaceVariant"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
-
-                    <EditText
-                        android:id="@+id/contact_profile"
-                        android:layout_width="match_parent"
-                        android:layout_height="50dp"
-                        android:layout_marginTop="5dp"
-                        android:backgroundTint="?attr/colorOutline"
-                        android:hint="Enter 10-digit mobile number"
-                        android:inputType="phone"
-                        android:maxLength="10"
-                        android:paddingStart="10dp"
-                        android:paddingEnd="10dp"
-                        android:textColor="?attr/colorOnSurface"
-                        android:textColorHint="?attr/colorOnSurfaceVariant"
-                        android:textSize="15sp" />
-
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:layout_marginTop="12dp"
-                        android:layout_marginBottom="12dp"
-                        android:background="?attr/colorSurfaceVariant" />
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Vehicle Name"
-                        android:textColor="?attr/colorOnSurfaceVariant"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
-
-                    <EditText
-                        android:id="@+id/carname_profile"
-                        android:layout_width="match_parent"
-                        android:layout_height="50dp"
-                        android:layout_marginTop="5dp"
-                        android:backgroundTint="?attr/colorOutline"
-                        android:hint="Enter your vehicle name"
-                        android:inputType="textCapWords"
-                        android:paddingStart="10dp"
-                        android:paddingEnd="10dp"
-                        android:textColor="?attr/colorOnSurface"
-                        android:textColorHint="?attr/colorOnSurfaceVariant"
-                        android:textSize="15sp" />
-
-                    <EditText
-                        android:id="@+id/createpass_profile"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:visibility="gone" />
-
-                    <EditText
-                        android:id="@+id/confirmpass_profile"
-                        android:layout_width="match_parent"
-                        android:layout_height="55dp"
-                        android:layout_marginTop="15dp"
-                        android:backgroundTint="?attr/colorOutline"
-                        android:hint="Enter Current Password"
-                        android:inputType="textPassword"
-                        android:paddingStart="10dp"
-                        android:paddingEnd="10dp"
-                        android:textColor="?attr/colorOnSurface"
-                        android:textColorHint="?attr/colorOnSurfaceVariant"
-                        android:textSize="15sp"
-                        android:visibility="gone" />
-
-                </LinearLayout>
-
-            </androidx.cardview.widget.CardView>
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="22dp"
-                android:layout_marginBottom="12dp"
-                android:text="My Vehicles"
-                android:textColor="?attr/colorOnSurface"
-                android:textSize="19sp"
-                android:textStyle="bold" />
-
-            <androidx.cardview.widget.CardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:cardBackgroundColor="?attr/colorSurface"
-                app:cardCornerRadius="18dp"
-                app:cardElevation="4dp"
-                app:cardUseCompatPadding="true">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="16dp">
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Add and manage your vehicles"
-                        android:textColor="?attr/colorOnSurfaceVariant"
-                        android:textSize="13sp" />
-
-                    <Button
-                        android:id="@+id/btnAddVehicle"
-                        android:layout_width="match_parent"
-                        android:layout_height="50dp"
-                        android:layout_marginTop="12dp"
-                        android:background="@drawable/bg_login_btn"
-                        android:text="ADD VEHICLE"
-                        android:textColor="?attr/colorOnPrimary"
+                        android:text="‹  Profile"
+                        android:textColor="@color/color_text_primary"
+                        android:textSize="@dimen/_23ssp"
                         android:textStyle="bold"
-                        app:backgroundTint="@null" />
+                        android:gravity="start" />
 
                     <TextView
-                        android:id="@+id/tvNoVehicles"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
+                        android:layout_marginTop="@dimen/_6sdp"
                         android:gravity="center"
-                        android:text="No vehicles added yet"
-                        android:textColor="?attr/colorOnSurfaceVariant"
-                        android:textSize="14sp" />
+                        android:text="Manage your account and preferences"
+                        android:textColor="@color/color_text_secondary"
+                        android:textSize="@dimen/_12ssp" />
 
-                    <LinearLayout
-                        android:id="@+id/vehicleListContainer"
+                    <FrameLayout
+                        android:layout_width="@dimen/_112sdp"
+                        android:layout_height="@dimen/_112sdp"
+                        android:layout_marginTop="@dimen/_24sdp"
+                        android:background="@drawable/profile_circle_bg">
+
+                        <ImageView
+                            android:id="@+id/imgProfile"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/profile_circle_bg"
+                            android:clickable="true"
+                            android:contentDescription="Profile Picture. Tap to upload, change or delete"
+                            android:focusable="true"
+                            android:padding="@dimen/_16sdp"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/ic_profile" />
+
+                    </FrameLayout>
+
+                    <TextView
+                        android:id="@+id/txtProfileName"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical" />
-
-                </LinearLayout>
-
-            </androidx.cardview.widget.CardView>
-
-
-
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="22dp"
-                android:layout_marginBottom="12dp"
-                android:text="Preferred Service Types"
-                android:textColor="?attr/colorOnSurface"
-                android:textSize="19sp"
-                android:textStyle="bold" />
-
-            <androidx.cardview.widget.CardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:cardBackgroundColor="?attr/colorSurface"
-                app:cardCornerRadius="18dp"
-                app:cardElevation="4dp"
-                app:cardUseCompatPadding="true">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="16dp">
+                        android:layout_marginTop="@dimen/_14sdp"
+                        android:gravity="center"
+                        android:text="Welcome"
+                        android:textColor="@color/color_text_primary"
+                        android:textSize="@dimen/_21ssp"
+                        android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Choose the services you use most often"
-                        android:textColor="?attr/colorOnSurfaceVariant"
-                        android:textSize="13sp" />
+                        android:layout_marginTop="@dimen/_4sdp"
+                        android:gravity="center"
+                        android:text="RoadSide Assistance Member"
+                        android:textColor="@color/color_text_secondary"
+                        android:textSize="@dimen/_12ssp" />
+
+                </LinearLayout>
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="@dimen/_16sdp"
+                android:paddingEnd="@dimen/_16sdp"
+                android:paddingTop="@dimen/_8sdp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Personal Information"
+                    android:textColor="@color/color_text_primary"
+                    android:textSize="@dimen/_18ssp"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="@dimen/_12sdp" />
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardBackgroundColor="@color/color_surface"
+                    app:cardCornerRadius="@dimen/_18sdp"
+                    app:cardElevation="0dp">
 
                     <LinearLayout
-                        android:id="@+id/preferredServiceContainer"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:orientation="vertical" />
+                        android:orientation="vertical"
+                        android:padding="@dimen/_16sdp">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="ACCOUNT DETAILS"
+                            android:textColor="@color/color_primary"
+                            android:textSize="@dimen/_11ssp"
+                            android:textStyle="bold"
+                            android:letterSpacing="0.08" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/_16sdp"
+                            android:text="Full Name"
+                            android:textColor="@color/color_text_secondary"
+                            android:textSize="@dimen/_12ssp" />
+
+                        <EditText
+                            android:id="@+id/name_profile"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/_48sdp"
+                            android:hint="Enter your full name"
+                            android:inputType="textPersonName|textCapWords"
+                            android:background="@drawable/bg_app_input"
+                            android:textColor="@color/color_text_primary"
+                            android:textColorHint="@color/color_text_hint"
+                            android:paddingStart="@dimen/_12sdp"
+                            android:paddingEnd="@dimen/_12sdp"
+                            android:textSize="@dimen/_14ssp" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginTop="@dimen/_8sdp"
+                            android:background="@color/color_divider" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/_12sdp"
+                            android:text="Email Address"
+                            android:textColor="@color/color_text_secondary"
+                            android:textSize="@dimen/_12ssp" />
+
+                        <EditText
+                            android:id="@+id/email_profile"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/_48sdp"
+                            android:hint="Your email address"
+                            android:inputType="textEmailAddress"
+                            android:background="@drawable/bg_app_input"
+                            android:textColor="@color/color_text_primary"
+                            android:textColorHint="@color/color_text_hint"
+                            android:paddingStart="@dimen/_12sdp"
+                            android:paddingEnd="@dimen/_12sdp"
+                            android:textSize="@dimen/_14ssp" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginTop="@dimen/_8sdp"
+                            android:background="@color/color_divider" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/_12sdp"
+                            android:text="Contact Number"
+                            android:textColor="@color/color_text_secondary"
+                            android:textSize="@dimen/_12ssp" />
+
+                        <EditText
+                            android:id="@+id/contact_profile"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/_48sdp"
+                            android:hint="Enter 10-digit mobile number"
+                            android:inputType="phone"
+                            android:maxLength="10"
+                            android:background="@drawable/bg_app_input"
+                            android:textColor="@color/color_text_primary"
+                            android:textColorHint="@color/color_text_hint"
+                            android:paddingStart="@dimen/_12sdp"
+                            android:paddingEnd="@dimen/_12sdp"
+                            android:textSize="@dimen/_14ssp" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginTop="@dimen/_8sdp"
+                            android:background="@color/color_divider" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/_12sdp"
+                            android:text="Vehicle Name"
+                            android:textColor="@color/color_text_secondary"
+                            android:textSize="@dimen/_12ssp" />
+
+                        <EditText
+                            android:id="@+id/carname_profile"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/_48sdp"
+                            android:hint="Enter your vehicle name"
+                            android:inputType="textCapWords"
+                            android:background="@drawable/bg_app_input"
+                            android:textColor="@color/color_text_primary"
+                            android:textColorHint="@color/color_text_hint"
+                            android:paddingStart="@dimen/_12sdp"
+                            android:paddingEnd="@dimen/_12sdp"
+                            android:textSize="@dimen/_14ssp" />
+
+                        <EditText
+                            android:id="@+id/createpass_profile"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:visibility="gone" />
+
+                        <EditText
+                            android:id="@+id/confirmpass_profile"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/_48sdp"
+                            android:layout_marginTop="@dimen/_12sdp"
+                            android:hint="Enter Current Password"
+                            android:inputType="textPassword"
+                            android:background="@drawable/bg_app_input"
+                            android:textColor="@color/color_text_primary"
+                            android:textColorHint="@color/color_text_hint"
+                            android:paddingStart="@dimen/_12sdp"
+                            android:paddingEnd="@dimen/_12sdp"
+                            android:textSize="@dimen/_14ssp"
+                            android:visibility="gone" />
+
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_24sdp"
+                    android:layout_marginBottom="@dimen/_12sdp"
+                    android:text="My Vehicles"
+                    android:textColor="@color/color_text_primary"
+                    android:textSize="@dimen/_18ssp"
+                    android:textStyle="bold" />
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardBackgroundColor="@color/color_surface"
+                    app:cardCornerRadius="@dimen/_18sdp"
+                    app:cardElevation="0dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="@dimen/_16sdp">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Keep your vehicles ready for assistance"
+                            android:textColor="@color/color_text_secondary"
+                            android:textSize="@dimen/_13ssp" />
+
+                        <Button
+                            android:id="@+id/btnAddVehicle"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/_48sdp"
+                            android:layout_marginTop="@dimen/_14sdp"
+                            android:background="@drawable/bg_app_button_primary"
+                            android:text="+  ADD NEW VEHICLE"
+                            app:backgroundTint="@null"
+                            android:textColor="@color/color_on_primary"
+                            android:textSize="@dimen/_13ssp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvNoVehicles"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/_16sdp"
+                            android:gravity="center"
+                            android:text="No vehicles added yet"
+                            android:textColor="@color/color_text_secondary"
+                            android:textSize="@dimen/_13ssp" />
+
+                        <LinearLayout
+                            android:id="@+id/vehicleListContainer"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical" />
+
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_24sdp"
+                    android:layout_marginBottom="@dimen/_12sdp"
+                    android:text="Preferred Services"
+                    android:textColor="@color/color_text_primary"
+                    android:textSize="@dimen/_18ssp"
+                    android:textStyle="bold" />
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardBackgroundColor="@color/color_surface"
+                    app:cardCornerRadius="@dimen/_18sdp"
+                    app:cardElevation="0dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="@dimen/_16sdp">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Select the services you use most often"
+                            android:textColor="@color/color_text_secondary"
+                            android:textSize="@dimen/_13ssp" />
+
+                        <LinearLayout
+                            android:id="@+id/preferredServiceContainer"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/_12sdp"
+                            android:orientation="vertical" />
+
+                        <Button
+                            android:id="@+id/btnSavePreferences"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/_48sdp"
+                            android:layout_marginTop="@dimen/_16sdp"
+                            android:background="@drawable/bg_app_button_primary"
+                            app:backgroundTint="@null"
+                            android:text="SAVE PREFERENCES"
+                            android:textColor="@color/color_on_primary"
+                            android:textSize="@dimen/_13ssp"
+                            android:textStyle="bold" />
+
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_24sdp"
+                    android:layout_marginBottom="@dimen/_12sdp"
+                    android:text="My Activity"
+                    android:textColor="@color/color_text_primary"
+                    android:textSize="@dimen/_18ssp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/_132sdp"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="@dimen/_6sdp"
+                        app:cardBackgroundColor="@color/color_surface"
+                        app:cardCornerRadius="@dimen/_18sdp"
+                        app:cardElevation="0dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:orientation="vertical"
+                            android:gravity="center"
+                            android:padding="@dimen/_10sdp">
+
+                            <ImageView
+                                android:layout_width="@dimen/_28sdp"
+                                android:layout_height="@dimen/_28sdp"
+                                android:src="@android:drawable/ic_menu_agenda"
+                                app:tint="@color/color_primary"
+                                android:contentDescription="Request activity" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/_8sdp"
+                                android:text="TOTAL REQUESTS"
+                                android:textColor="@color/color_text_secondary"
+                                android:textSize="@dimen/_10ssp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvRequestCount"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/_8sdp"
+                                android:gravity="center"
+                                android:text="Loading..."
+                                android:textColor="@color/color_text_primary"
+                                android:textSize="@dimen/_22ssp"
+                                android:textStyle="bold" />
+
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/_132sdp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="@dimen/_6sdp"
+                        app:cardBackgroundColor="@color/color_surface"
+                        app:cardCornerRadius="@dimen/_18sdp"
+                        app:cardElevation="0dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:orientation="vertical"
+                            android:gravity="center"
+                            android:padding="@dimen/_10sdp">
+
+                            <ImageView
+                                android:layout_width="@dimen/_28sdp"
+                                android:layout_height="@dimen/_28sdp"
+                                android:src="@android:drawable/ic_menu_recent_history"
+                                app:tint="@color/color_primary"
+                                android:contentDescription="Last used activity" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/_8sdp"
+                                android:text="LAST USED"
+                                android:textColor="@color/color_text_secondary"
+                                android:textSize="@dimen/_10ssp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvLastUsed"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/_8sdp"
+                                android:gravity="center"
+                                android:text="Loading..."
+                                android:textColor="@color/color_text_primary"
+                                android:textSize="@dimen/_14ssp"
+                                android:textStyle="bold" />
+
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_24sdp"
+                    android:layout_marginBottom="@dimen/_12sdp"
+                    android:text="Account Settings"
+                    android:textColor="@color/color_text_primary"
+                    android:textSize="@dimen/_18ssp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
 
                     <Button
-                        android:id="@+id/btnSavePreferences"
-                        android:layout_width="match_parent"
-                        android:layout_height="50dp"
-                        android:layout_marginTop="12dp"
-                        android:background="@drawable/bg_login_btn"
-                        android:text="SAVE PREFERENCES"
-                        android:textColor="?attr/colorOnPrimary"
+                        android:id="@+id/btnEditProfile"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/_96sdp"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="@dimen/_6sdp"
+                        android:background="@drawable/bg_app_button_outline"
+                        android:drawableTop="@android:drawable/ic_menu_edit"
+                        android:drawableTint="@color/color_primary"
+                        app:backgroundTint="@null"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:padding="0dp"
+                        android:text="Edit Profile"
+                        android:textAllCaps="false"
+                        android:textColor="@color/color_text_primary"
+                        android:textSize="@dimen/_12ssp"
+                        android:textStyle="bold" />
+
+                    <Button
+                        android:id="@+id/btnChangePassword"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/_96sdp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="@dimen/_6sdp"
+                        android:background="@drawable/bg_app_button_outline"
+                        android:drawableTop="@android:drawable/ic_lock_lock"
+                        android:drawableTint="@color/color_primary"
+                        app:backgroundTint="@null"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:padding="0dp"
+                        android:text="Change Password"
+                        android:textAllCaps="false"
+                        android:textColor="@color/color_text_primary"
+                        android:textSize="@dimen/_12ssp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/profile_update"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_50sdp"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:background="@drawable/bg_app_button_primary"
+                    android:text="UPDATE PROFILE"
+                    app:backgroundTint="@null"
+                    android:textColor="@color/color_on_primary"
+                    android:textSize="@dimen/_13ssp"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_16sdp"
+                    android:layout_marginBottom="@dimen/_20sdp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <Button
+                        android:id="@+id/btnlogoutProfile"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/_96sdp"
+                        android:layout_marginEnd="@dimen/_6sdp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_app_button_outline"
+                        android:drawableTop="@android:drawable/ic_lock_power_off"
+                        android:drawableTint="@color/color_text_secondary"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:padding="0dp"
+                        android:text="Logout"
+                        android:textAllCaps="false"
+                        android:textColor="@color/color_text_primary"
+                        android:textSize="@dimen/_12ssp"
                         android:textStyle="bold"
                         app:backgroundTint="@null" />
 
-                </LinearLayout>
-
-            </androidx.cardview.widget.CardView>
-
-
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:layout_marginTop="18dp"
-                android:layout_marginEnd="16dp"
-                android:text="My Usage"
-                android:textColor="?attr/colorOnSurface"
-                android:textSize="18sp"
-                android:textStyle="bold" />
-
-            <androidx.cardview.widget.CardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:layout_marginTop="10dp"
-                android:layout_marginEnd="16dp"
-                android:layout_marginBottom="12dp"
-                app:cardCornerRadius="12dp"
-                app:cardElevation="2dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="16dp">
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Number of Requests"
-                        android:textColor="?attr/colorOnSurface"
-                        android:textSize="14sp" />
-
-                    <TextView
-                        android:id="@+id/tvRequestCount"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="Loading..."
-                        android:textColor="?attr/colorOnSurface"
-                        android:textSize="20sp"
-                        android:textStyle="bold" />
-
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:layout_marginTop="12dp"
-                        android:layout_marginBottom="12dp"
-                        android:background="?attr/colorOutline" />
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Last Used"
-                        android:textColor="?attr/colorOnSurface"
-                        android:textSize="14sp" />
-
-                    <TextView
-                        android:id="@+id/tvLastUsed"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="Loading..."
-                        android:textColor="?attr/colorOnSurface"
-                        android:textSize="16sp"
+                    <Button
+                        android:id="@+id/btnDeleteProfile"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/_96sdp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="@dimen/_6sdp"
+                        android:background="@drawable/bg_app_button_outline"
+                        android:drawableTop="@android:drawable/ic_menu_delete"
+                        app:drawableTint="#F05D70"
+                        app:backgroundTint="@null"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:padding="0dp"
+                        android:text="Delete Account"
+                        android:textAllCaps="false"
+                        android:textColor="#F05D70"
+                        android:textSize="@dimen/_12ssp"
                         android:textStyle="bold" />
 
                 </LinearLayout>
 
-            </androidx.cardview.widget.CardView>
-
-            <Button
-                android:id="@+id/btnEditProfile"
-                android:layout_width="match_parent"
-                android:layout_height="54dp"
-                android:layout_marginTop="18dp"
-                android:background="@drawable/bg_signup_btn"
-                android:text="EDIT PROFILE"
-                android:textColor="?attr/colorOnPrimary"
-                android:textSize="15sp"
-                android:textStyle="bold"
-                android:stateListAnimator="@null"
-                app:backgroundTint="@null" />
-
-            <Button
-                android:id="@+id/profile_update"
-                android:layout_width="match_parent"
-                android:layout_height="54dp"
-                android:layout_marginTop="18dp"
-                android:background="@drawable/bg_login_btn"
-                android:text="UPDATE PROFILE"
-                android:textColor="?attr/colorOnPrimary"
-                android:textSize="15sp"
-                android:textStyle="bold"
-                android:visibility="gone"
-                android:stateListAnimator="@null"
-                app:backgroundTint="@null" />
-
-            <Button
-                android:id="@+id/btnChangePassword"
-                android:layout_width="match_parent"
-                android:layout_height="54dp"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/bg_login_btn"
-                android:text="CHANGE PASSWORD"
-                android:textColor="?attr/colorOnSecondary"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                android:stateListAnimator="@null"
-                app:backgroundTint="@null" />
-
-            <Button
-                android:id="@+id/btnlogoutProfile"
-                android:layout_width="match_parent"
-                android:layout_height="54dp"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/bg_signup_btn"
-                android:text="LOGOUT"
-                android:textColor="#FFFFFF"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                android:stateListAnimator="@null"
-                app:backgroundTint="@null" />
-
-            <Button
-                android:id="@+id/btnDeleteProfile"
-                android:layout_width="match_parent"
-                android:layout_height="54dp"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/bg_signup_btn"
-                android:text="DELETE ACCOUNT"
-                android:textColor="#FFFFFF"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                android:stateListAnimator="@null"
-                app:backgroundTint="@null" />
-
+            </LinearLayout>
         </LinearLayout>
-
     </ScrollView>
-
 </LinearLayout>

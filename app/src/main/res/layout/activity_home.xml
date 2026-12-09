@@ -5,8 +5,9 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fitsSystemWindows="true"
     android:orientation="vertical"
+    android:background="@drawable/bg_app_screen"
+    android:fitsSystemWindows="true"
     tools:context=".HomeActivity">
 
     <FrameLayout
@@ -19,59 +20,68 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:fillViewport="true"
-            android:clipToPadding="false">
+            android:clipToPadding="false"
+            android:overScrollMode="never">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="20dp">
+                android:paddingStart="@dimen/screen_padding"
+                android:paddingEnd="@dimen/screen_padding"
+                android:paddingTop="@dimen/_12sdp"
+                android:paddingBottom="@dimen/_12sdp">
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="center"
+                    android:gravity="center"
                     android:text="Road Side Assistance"
-                    android:textColor="#171717"
-                    android:textSize="25sp"
+                    android:textColor="@color/color_text_primary"
+                    android:textSize="@dimen/_25ssp"
                     android:textStyle="bold" />
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:layout_marginTop="12dp"
+                    android:layout_marginTop="@dimen/_4sdp"
+                    android:gravity="center"
                     android:text="How can we help you today?"
-                    android:textColor="#666666"
-                    android:textSize="16sp" />
+                    android:textColor="@color/color_text_secondary"
+                    android:textSize="@dimen/_14ssp" />
 
                 <Button
                     android:id="@+id/btnEmergency"
                     android:layout_width="match_parent"
-                    android:layout_height="55dp"
-                    android:layout_marginTop="25dp"
-                    android:background="@drawable/bg_signup_btn"
+                    android:layout_height="@dimen/button_height"
+                    android:layout_marginTop="@dimen/_16sdp"
+                    android:background="@drawable/bg_app_button_primary"
+                    android:elevation="@dimen/_3sdp"
+                    android:fontFamily="sans"
                     android:text="Request Emergency Assistance"
-                    android:textColor="#FFFFFF"
+                    android:textAllCaps="false"
+                    android:textColor="@color/color_on_primary"
+                    android:textSize="@dimen/_15ssp"
+                    android:textStyle="bold"
                     app:backgroundTint="@null" />
-
-
 
                 <androidx.cardview.widget.CardView
                     android:id="@+id/cardRegisterServiceProvider"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
-                    app:cardCornerRadius="14dp"
-                    app:cardElevation="4dp">
+                    android:layout_marginTop="@dimen/_12sdp"
+                    app:cardBackgroundColor="@color/color_surface"
+                    app:cardCornerRadius="@dimen/_14sdp"
+                    app:cardElevation="@dimen/_2sdp"
+                    app:cardUseCompatPadding="false">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="#FFFFFF"
+                        android:background="@drawable/bg_app_card"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
-                        android:padding="16dp">
+                        android:padding="@dimen/_12sdp">
 
                         <LinearLayout
                             android:layout_width="0dp"
@@ -84,18 +94,18 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:text="Become a Service Provider"
-                                android:textColor="#171717"
-                                android:textSize="17sp"
+                                android:textColor="@color/color_text_primary"
+                                android:textSize="@dimen/_16ssp"
                                 android:textStyle="bold" />
 
                             <TextView
                                 android:id="@+id/tvProviderCardMessage"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="5dp"
+                                android:layout_marginTop="@dimen/_4sdp"
                                 android:text="Register your business and offer roadside services"
-                                android:textColor="#666666"
-                                android:textSize="13sp" />
+                                android:textColor="@color/color_text_secondary"
+                                android:textSize="@dimen/_12ssp" />
 
                         </LinearLayout>
 
@@ -103,47 +113,52 @@
                             android:id="@+id/tvProviderCardAction"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="10dp"
+                            android:layout_marginStart="@dimen/_6sdp"
+                            android:background="@drawable/bg_app_icon_container"
+                            android:paddingHorizontal="@dimen/_8sdp"
+                            android:paddingVertical="@dimen/_6sdp"
                             android:text="Register →"
-                            android:textColor="#D32F2F"
-                            android:textSize="14sp"
+                            android:textColor="@color/color_primary"
+                            android:textSize="@dimen/_12ssp"
                             android:textStyle="bold" />
 
                     </LinearLayout>
 
                 </androidx.cardview.widget.CardView>
 
-
                 <androidx.cardview.widget.CardView
                     android:layout_width="match_parent"
-                    android:layout_height="187dp"
-                    android:layout_marginTop="@dimen/_10sdp"
-                    app:cardCornerRadius="@dimen/_15sdp"
-                    app:cardElevation="@dimen/_7sdp">
+                    android:layout_height="@dimen/_165sdp"
+                    android:layout_marginTop="@dimen/_12sdp"
+                    app:cardBackgroundColor="@color/color_surface"
+                    app:cardCornerRadius="@dimen/_16sdp"
+                    app:cardElevation="@dimen/_3sdp">
 
                     <ImageView
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:background="@drawable/towtruckhomepage"
-                        android:scaleType="fitXY" />
+                        android:scaleType="centerCrop"
+                        android:contentDescription="Tow truck assistance" />
 
                     <androidx.cardview.widget.CardView
-                        android:layout_width="@dimen/_140sdp"
-                        android:layout_height="@dimen/_16sdp"
-                        android:layout_gravity="bottom"
-                        android:layout_marginStart="@dimen/_5sdp"
-                        android:layout_marginBottom="@dimen/_2sdp"
-                        android:backgroundTint="@color/black"
-                        app:cardCornerRadius="@dimen/_10sdp">
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="bottom|start"
+                        android:layout_marginStart="@dimen/_10sdp"
+                        android:layout_marginBottom="@dimen/_10sdp"
+                        app:cardBackgroundColor="@color/color_surface"
+                        app:cardCornerRadius="@dimen/_10sdp"
+                        app:cardElevation="@dimen/_2sdp">
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="@dimen/_3sdp"
-                            android:gravity="center"
+                            android:paddingHorizontal="@dimen/_12sdp"
+                            android:paddingVertical="@dimen/_7sdp"
                             android:text="Call For Assistance"
-                            android:textColor="#F20707"
-                            android:textSize="@dimen/_13sdp"
+                            android:textColor="@color/color_primary"
+                            android:textSize="@dimen/_12ssp"
                             android:textStyle="bold" />
 
                     </androidx.cardview.widget.CardView>
@@ -154,7 +169,7 @@
                     android:id="@+id/layoutUpcomingBookings"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="22dp"
+                    android:layout_marginTop="@dimen/_16sdp"
                     android:orientation="vertical"
                     android:visibility="gone">
 
@@ -169,8 +184,8 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:text="Upcoming Bookings"
-                            android:textColor="?android:attr/textColorPrimary"
-                            android:textSize="20sp"
+                            android:textColor="@color/color_text_primary"
+                            android:textSize="@dimen/_18ssp"
                             android:textStyle="bold" />
 
                         <TextView
@@ -180,10 +195,10 @@
                             android:background="?attr/selectableItemBackground"
                             android:clickable="true"
                             android:focusable="true"
-                            android:padding="8dp"
+                            android:padding="@dimen/_6sdp"
                             android:text="View All →"
-                            android:textColor="#D32F2F"
-                            android:textSize="13sp"
+                            android:textColor="@color/color_primary"
+                            android:textSize="@dimen/_12ssp"
                             android:textStyle="bold" />
 
                     </LinearLayout>
@@ -192,15 +207,15 @@
                         android:id="@+id/tvUpcomingBookingsMessage"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:paddingTop="4dp"
-                        android:textColor="?android:attr/textColorSecondary"
-                        android:textSize="12sp" />
+                        android:paddingTop="@dimen/_4sdp"
+                        android:textColor="@color/color_text_secondary"
+                        android:textSize="@dimen/_12ssp" />
 
                     <androidx.recyclerview.widget.RecyclerView
                         android:id="@+id/rvUpcomingBookings"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
+                        android:layout_marginTop="@dimen/_6sdp"
                         android:clipToPadding="false"
                         android:nestedScrollingEnabled="false"
                         android:overScrollMode="never"
@@ -211,17 +226,17 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="20dp"
+                    android:layout_marginTop="@dimen/_16sdp"
                     android:text="Nearby Garages and Tow Services"
-                    android:textColor="?android:attr/textColorPrimary"
-                    android:textSize="20sp"
+                    android:textColor="@color/color_text_primary"
+                    android:textSize="@dimen/_18ssp"
                     android:textStyle="bold" />
 
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/rvGarageServices"
                     android:layout_width="match_parent"
-                    android:layout_height="180dp"
-                    android:layout_marginTop="12dp"
+                    android:layout_height="@dimen/_160sdp"
+                    android:layout_marginTop="@dimen/_8sdp"
                     android:clipToPadding="false"
                     android:overScrollMode="never"
                     tools:listitem="@layout/item_garage_service" />
@@ -230,7 +245,7 @@
                     android:id="@+id/layoutServiceProviders"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="22dp"
+                    android:layout_marginTop="@dimen/_14sdp"
                     android:orientation="vertical">
 
                     <LinearLayout
@@ -244,8 +259,8 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:text="Available Service Providers"
-                            android:textColor="?android:attr/textColorPrimary"
-                            android:textSize="20sp"
+                            android:textColor="@color/color_text_primary"
+                            android:textSize="@dimen/_18ssp"
                             android:textStyle="bold" />
 
                         <TextView
@@ -255,10 +270,10 @@
                             android:background="?attr/selectableItemBackground"
                             android:clickable="true"
                             android:focusable="true"
-                            android:padding="8dp"
+                            android:padding="@dimen/_6sdp"
                             android:text="View All →"
-                            android:textColor="#D32F2F"
-                            android:textSize="13sp"
+                            android:textColor="@color/color_primary"
+                            android:textSize="@dimen/_12ssp"
                             android:textStyle="bold" />
 
                     </LinearLayout>
@@ -267,34 +282,31 @@
                         android:id="@+id/tvServiceProvidersMessage"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:paddingTop="8dp"
+                        android:paddingTop="@dimen/_4sdp"
                         android:text="Loading available service providers..."
-                        android:textColor="?android:attr/textColorSecondary"
-                        android:textSize="13sp" />
-
+                        android:textColor="@color/color_text_secondary"
+                        android:textSize="@dimen/_12ssp" />
 
                     <androidx.recyclerview.widget.RecyclerView
                         android:id="@+id/rvServiceProviders"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
+                        android:layout_marginTop="@dimen/_4sdp"
                         android:clipToPadding="false"
                         android:clipChildren="false"
-                        android:paddingStart="4dp"
-                        android:paddingEnd="4dp"
-                        android:paddingTop="6dp"
-                        android:paddingBottom="16dp"
-                        android:nestedScrollingEnabled="true"
+                        android:paddingStart="@dimen/_2sdp"
+                        android:paddingEnd="@dimen/_2sdp"
+                        android:paddingTop="@dimen/_4sdp"
+                        android:paddingBottom="@dimen/_8sdp"
+                        android:nestedScrollingEnabled="false"
                         android:overScrollMode="never" />
 
                 </LinearLayout>
 
-
-
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="22dp"
+                    android:layout_marginTop="@dimen/_16sdp"
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
@@ -303,8 +315,8 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="Available Mechanics"
-                        android:textColor="?android:attr/textColorPrimary"
-                        android:textSize="20sp"
+                        android:textColor="@color/color_text_primary"
+                        android:textSize="@dimen/_18ssp"
                         android:textStyle="bold" />
 
                     <TextView
@@ -314,10 +326,10 @@
                         android:background="?attr/selectableItemBackground"
                         android:clickable="true"
                         android:focusable="true"
-                        android:padding="8dp"
+                        android:padding="@dimen/_6sdp"
                         android:text="View All →"
-                        android:textColor="#D32F2F"
-                        android:textSize="13sp"
+                        android:textColor="@color/color_primary"
+                        android:textSize="@dimen/_12ssp"
                         android:textStyle="bold" />
 
                 </LinearLayout>
@@ -326,17 +338,17 @@
                     android:id="@+id/tvHomeMechanicsMessage"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:paddingTop="8dp"
-                    android:paddingBottom="4dp"
+                    android:paddingTop="@dimen/_4sdp"
+                    android:paddingBottom="@dimen/_2sdp"
                     android:text="Loading available mechanics..."
-                    android:textColor="?android:attr/textColorSecondary"
-                    android:textSize="13sp" />
+                    android:textColor="@color/color_text_secondary"
+                    android:textSize="@dimen/_12ssp" />
 
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/rvAvailableMechanics"
                     android:layout_width="match_parent"
-                    android:layout_height="250dp"
-                    android:layout_marginTop="8dp"
+                    android:layout_height="@dimen/_270sdp"
+                    android:layout_marginTop="@dimen/_4sdp"
                     android:clipToPadding="false"
                     android:overScrollMode="never"
                     tools:listitem="@layout/item_mechanic" />
@@ -347,18 +359,12 @@
 
     </FrameLayout>
 
-    <com.google.android.material.bottomnavigation.BottomNavigationView
-        android:id="@+id/bottomNavigation"
+
+    <include
+        layout="@layout/activity_bottom_navigation"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_margin="0dp"
-        android:background="#FFFFFF"
-        android:minHeight="56dp"
-        app:itemIconSize="22dp"
-        app:itemIconTint="#D32F2F"
-        app:itemTextColor="#D30300"
-        app:itemHorizontalTranslationEnabled="false"
-        app:labelVisibilityMode="labeled"
-        app:menu="@menu/bottom_nav_menu" />
+        android:layout_height="@dimen/_62sdp" />
+
+
 
 </LinearLayout>

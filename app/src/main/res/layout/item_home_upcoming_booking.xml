@@ -2,74 +2,158 @@
 <androidx.cardview.widget.CardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="190dp"
-    android:layout_height="165dp"
-    android:layout_marginEnd="10dp"
-    app:cardCornerRadius="14dp"
-    app:cardElevation="4dp"
+    android:layout_width="@dimen/_190sdp"
+    android:layout_height="@dimen/_165sdp"
+    android:layout_marginEnd="@dimen/_10sdp"
+    app:cardBackgroundColor="@color/color_surface"
+    app:cardCornerRadius="@dimen/_16sdp"
+    app:cardElevation="@dimen/_3sdp"
     app:cardUseCompatPadding="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:padding="12dp"
-        android:background="#FFFFFF">
+        android:padding="@dimen/_12sdp">
 
-        <TextView
-            android:id="@+id/tvBookingService"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:maxLines="1"
-            android:ellipsize="end"
-            android:text="General Service"
-            android:textColor="#171717"
-            android:textSize="15sp"
-            android:textStyle="bold" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-        <TextView
-            android:id="@+id/tvBookingVehicle"
+            <LinearLayout
+                android:layout_width="@dimen/_34sdp"
+                android:layout_height="@dimen/_34sdp"
+                android:background="@drawable/bg_app_icon_container"
+                android:gravity="center">
+
+                <ImageView
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                    android:contentDescription="Service"
+                    android:src="@drawable/ic_mechanic"
+                    app:tint="@color/color_primary" />
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvBookingService"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:text="General Service"
+                android:textColor="@color/color_text_primary"
+                android:textSize="@dimen/_13ssp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
-            android:maxLines="1"
-            android:ellipsize="end"
-            android:text="Car"
-            android:textColor="#666666"
-            android:textSize="12sp" />
+            android:layout_marginTop="@dimen/_9sdp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-        <TextView
-            android:id="@+id/tvBookingDate"
+            <ImageView
+                android:layout_width="@dimen/_15sdp"
+                android:layout_height="@dimen/_15sdp"
+                android:contentDescription="Vehicle"
+                android:src="@drawable/ic_info"
+                app:tint="@color/color_primary" />
+
+            <TextView
+                android:id="@+id/tvBookingVehicle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_6sdp"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Car"
+                android:textColor="@color/color_text_secondary"
+                android:textSize="@dimen/_11ssp" />
+
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="@dimen/_9sdp"
+            android:background="@color/color_divider" />
+
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="9dp"
-            android:text="Date: 30 Nov 2026"
-            android:textColor="#333333"
-            android:textSize="12sp"
-            android:textStyle="bold" />
+            android:layout_marginTop="@dimen/_9sdp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-        <TextView
-            android:id="@+id/tvBookingTime"
+            <ImageView
+                android:layout_width="@dimen/_15sdp"
+                android:layout_height="@dimen/_15sdp"
+                android:contentDescription="Date"
+                android:src="@drawable/ic_calendar"
+                app:tint="@color/color_primary" />
+
+            <TextView
+                android:id="@+id/tvBookingDate"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_7sdp"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Date: 30 Nov 2026"
+                android:textColor="@color/color_text_primary"
+                android:textSize="@dimen/_11ssp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="Time: 10:00 AM"
-            android:textColor="#666666"
-            android:textSize="12sp" />
+            android:layout_marginTop="@dimen/_6sdp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="@dimen/_15sdp"
+                android:layout_height="@dimen/_15sdp"
+                android:contentDescription="Time"
+                android:src="@drawable/ic_time"
+                app:tint="@color/color_primary" />
+
+            <TextView
+                android:id="@+id/tvBookingTime"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_7sdp"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Time: 10:00 AM"
+                android:textColor="@color/color_text_secondary"
+                android:textSize="@dimen/_11ssp" />
+
+        </LinearLayout>
 
         <TextView
             android:id="@+id/tvBookingStatus"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:background="#FFF0E0"
-            android:paddingStart="9dp"
-            android:paddingEnd="9dp"
-            android:paddingTop="4dp"
-            android:paddingBottom="4dp"
+            android:layout_marginTop="@dimen/_9sdp"
+            android:background="@drawable/bg_app_button_outline"
+            android:paddingHorizontal="@dimen/_10sdp"
+            android:paddingVertical="@dimen/_5sdp"
             android:text="Pending"
-            android:textColor="#D97706"
-            android:textSize="11sp"
+            android:textColor="@color/color_primary"
+            android:textSize="@dimen/_10ssp"
             android:textStyle="bold" />
 
     </LinearLayout>

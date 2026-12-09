@@ -3,40 +3,68 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:fitsSystemWindows="true"
-    android:background="#F5F5F5"
+    android:background="@drawable/bg_app_screen"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:padding="@dimen/_14sdp">
 
-    <TextView
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="55dp"
-        android:background="@drawable/bg_service_red_gradient"
-        android:gravity="center"
-        android:text="Available Mechanics"
-        android:textColor="#FFFFFF"
-        android:textSize="22sp"
-        android:textStyle="bold" />
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/bg_app_button_primary"
+        android:padding="@dimen/_18sdp">
+
+        <ImageView
+            android:layout_width="@dimen/_42sdp"
+            android:layout_height="@dimen/_42sdp"
+            android:src="@android:drawable/ic_menu_myplaces"
+            app:tint="@color/color_on_primary"
+            android:contentDescription="Available mechanics" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:text="Available Mechanics"
+            android:textColor="@color/color_on_primary"
+            android:textSize="@dimen/_21ssp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:text="Find trusted mechanics for your roadside assistance needs"
+            android:textColor="@color/color_on_primary"
+            android:alpha="0.85"
+            android:textSize="@dimen/_11ssp" />
+
+    </LinearLayout>
 
     <Button
         android:id="@+id/btnViewFavorites"
         android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:layout_marginTop="12dp"
-        android:backgroundTint="#D32F2F"
-        android:text="♥ My Favorite Mechanics"
+        android:layout_height="@dimen/_48sdp"
+        android:layout_marginTop="@dimen/_14sdp"
+        android:background="@drawable/bg_app_button_outline"
+        app:backgroundTint="@null"
+        android:text="♥  My Favorite Mechanics"
         android:textAllCaps="false"
-        android:textColor="#FFFFFF" />
+        android:textColor="@color/color_primary"
+        android:textSize="@dimen/_13ssp"
+        android:textStyle="bold" />
 
     <TextView
         android:id="@+id/tvMechanicsMessage"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center"
-        android:padding="12dp"
+        android:padding="@dimen/_12sdp"
         android:text="Loading available mechanics..."
-        android:textColor="#555555"
-        android:textSize="14sp" />
+        android:textColor="@color/color_text_secondary"
+        android:textSize="@dimen/_12ssp" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerMechanics"
@@ -44,8 +72,8 @@
         android:layout_height="0dp"
         android:layout_weight="1"
         android:clipToPadding="false"
-        android:paddingTop="8dp"
-        android:paddingBottom="8dp"
+        android:paddingTop="@dimen/_6sdp"
+        android:paddingBottom="@dimen/_8sdp"
         tools:listitem="@layout/item_mechanic" />
 
 </LinearLayout>

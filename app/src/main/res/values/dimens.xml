@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <dimen name="spacing_xs">@dimen/_4sdp</dimen>
+    <dimen name="spacing_sm">@dimen/_8sdp</dimen>
+    <dimen name="spacing_md">@dimen/_12sdp</dimen>
+    <dimen name="spacing_lg">@dimen/_16sdp</dimen>
+    <dimen name="spacing_xl">@dimen/_20sdp</dimen>
+    <dimen name="spacing_xxl">@dimen/_24sdp</dimen>
+
+    <dimen name="screen_padding">@dimen/_16sdp</dimen>
+    <dimen name="card_radius">@dimen/_14sdp</dimen>
+    <dimen name="button_height">@dimen/_48sdp</dimen>
+    <dimen name="input_height">@dimen/_52sdp</dimen>
+
+    <dimen name="icon_small">@dimen/_18sdp</dimen>
+    <dimen name="icon_medium">@dimen/_24sdp</dimen>
+    <dimen name="icon_large">@dimen/_32sdp</dimen>
+
+    <dimen name="text_small">@dimen/_11ssp</dimen>
+    <dimen name="text_normal">@dimen/_14ssp</dimen>
+    <dimen name="text_medium">@dimen/_16ssp</dimen>
+    <dimen name="text_large">@dimen/_20ssp</dimen>
+    <dimen name="text_title">@dimen/_24ssp</dimen>
+    <dimen name="text_heading">@dimen/_28ssp</dimen>
+
+</resources>

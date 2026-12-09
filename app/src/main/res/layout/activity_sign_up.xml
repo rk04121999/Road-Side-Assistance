@@ -4,9 +4,10 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@drawable/bg_app_screen"
     android:fitsSystemWindows="true"
     android:fillViewport="true"
-    android:scrollbars="vertical"
+    android:scrollbars="none"
     tools:context=".SignUpActivity">
 
     <LinearLayout
@@ -14,165 +15,261 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingBottom="16dp">
+        android:gravity="center_horizontal"
+        android:paddingStart="@dimen/_22sdp"
+        android:paddingEnd="@dimen/_22sdp"
+        android:paddingTop="@dimen/_20sdp"
+        android:paddingBottom="@dimen/_28sdp">
 
-        <ImageView
-            android:layout_width="match_parent"
-            android:layout_height="191dp"
-            android:background="@drawable/towtrucklogin"
-            android:scaleType="fitXY" />
+<!--        <ImageView-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="@dimen/_190sdp"-->
+<!--            android:background="@drawable/towtrucklogin"-->
+<!--            android:scaleType="centerCrop"-->
+<!--            android:contentDescription="Roadside assistance tow truck" />-->
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_margin="3dp"
-            android:text="Create Your Account.."
-            android:textColor="?attr/colorOnSurface"
-            android:textSize="27sp" />
-
-        <androidx.cardview.widget.CardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
-            app:cardCornerRadius="11dp"
-            app:cardElevation="8dp"
-            app:cardUseCompatPadding="true">
-
-            <EditText
-                android:id="@+id/name_signup"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_margin="5dp"
-                android:hint="Name"
-                android:inputType="textPersonName" />
-
-        </androidx.cardview.widget.CardView>
-
-        <androidx.cardview.widget.CardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
-            app:cardCornerRadius="11dp"
-            app:cardElevation="8dp"
-            app:cardUseCompatPadding="true">
-
-            <EditText
-                android:id="@+id/email_signup"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_margin="5dp"
-                android:hint="Email"
-                android:inputType="textEmailAddress" />
-
-        </androidx.cardview.widget.CardView>
-
-        <androidx.cardview.widget.CardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
-            app:cardCornerRadius="11dp"
-            app:cardElevation="8dp"
-            app:cardUseCompatPadding="true">
-
-            <EditText
-                android:id="@+id/contact_signup"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_margin="5dp"
-                android:hint="Contact"
-                android:inputType="phone" />
-
-        </androidx.cardview.widget.CardView>
-
-        <androidx.cardview.widget.CardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
-            app:cardCornerRadius="11dp"
-            app:cardElevation="8dp"
-            app:cardUseCompatPadding="true">
-
-            <EditText
-                android:id="@+id/carname_signup"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_margin="5dp"
-                android:hint="Car Name / Model / Mfg Year"
-                android:inputType="textCapWords" />
-
-        </androidx.cardview.widget.CardView>
-
-        <androidx.cardview.widget.CardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
-            app:cardCornerRadius="11dp"
-            app:cardElevation="8dp"
-            app:cardUseCompatPadding="true">
-
-            <EditText
-                android:id="@+id/createpass_signup"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_margin="5dp"
-                android:hint="Create Your Password"
-                android:inputType="textPassword" />
-
-        </androidx.cardview.widget.CardView>
-
-        <androidx.cardview.widget.CardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
-            app:cardCornerRadius="11dp"
-            app:cardElevation="8dp"
-            app:cardUseCompatPadding="true">
-
-            <EditText
-                android:id="@+id/confirmpass_signup"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_margin="5dp"
-                android:hint="Confirm Password"
-                android:inputType="textPassword" />
-
-        </androidx.cardview.widget.CardView>
-
-
-
-        <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/btnSignup"
-            android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:layout_margin="7dp"
-            android:layout_marginTop="15dp"
-            android:background="@drawable/bg_signup_btn"
-            android:backgroundTint="@null"
-            android:text="Sign Up"
-            android:textColor="#FFFFFF"
-            android:textSize="26sp"
+            android:layout_marginTop="@dimen/_22sdp"
+            android:text="Create Account"
+            android:gravity="center"
+            android:textColor="@color/color_text_primary"
+            android:textSize="@dimen/_27ssp"
             android:textStyle="bold" />
 
-
         <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_6sdp"
+            android:gravity="center"
+            android:layout_marginStart="@dimen/_5sdp"
+            android:text="Join us for safer and easier journeys."
+            android:textColor="@color/color_text_secondary"
+            android:textSize="@dimen/_13ssp" />
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_24sdp"
+            app:cardBackgroundColor="@color/color_surface"
+            app:cardCornerRadius="@dimen/_22sdp"
+            app:cardElevation="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/_18sdp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Personal Details"
+                    android:textColor="@color/color_text_primary"
+                    android:textSize="@dimen/_19ssp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:text="Fill in your details to get started"
+                    android:textColor="@color/color_text_secondary"
+                    android:textSize="@dimen/_12ssp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_18sdp"
+                    android:text="Full Name"
+                    android:textColor="@color/color_text_secondary"
+                    android:textSize="@dimen/_12ssp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/name_signup"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_50sdp"
+                    android:layout_marginTop="@dimen/_7sdp"
+                    android:background="@drawable/bg_app_input"
+                    android:hint="Enter your full name"
+                    android:inputType="textPersonName|textCapWords"
+                    android:paddingStart="@dimen/_13sdp"
+                    android:paddingEnd="@dimen/_13sdp"
+                    android:singleLine="true"
+                    android:textColor="@color/color_text_primary"
+                    android:textColorHint="@color/color_text_hint"
+                    android:textSize="@dimen/_14ssp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_14sdp"
+                    android:text="Email Address"
+                    android:textColor="@color/color_text_secondary"
+                    android:textSize="@dimen/_12ssp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/email_signup"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_50sdp"
+                    android:layout_marginTop="@dimen/_7sdp"
+                    android:background="@drawable/bg_app_input"
+                    android:hint="Enter your email"
+                    android:inputType="textEmailAddress"
+                    android:paddingStart="@dimen/_13sdp"
+                    android:paddingEnd="@dimen/_13sdp"
+                    android:singleLine="true"
+                    android:textColor="@color/color_text_primary"
+                    android:textColorHint="@color/color_text_hint"
+                    android:textSize="@dimen/_14ssp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_14sdp"
+                    android:text="Contact Number"
+                    android:textColor="@color/color_text_secondary"
+                    android:textSize="@dimen/_12ssp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/contact_signup"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_50sdp"
+                    android:layout_marginTop="@dimen/_7sdp"
+                    android:background="@drawable/bg_app_input"
+                    android:hint="Enter your mobile number"
+                    android:inputType="phone"
+                    android:maxLength="10"
+                    android:paddingStart="@dimen/_13sdp"
+                    android:paddingEnd="@dimen/_13sdp"
+                    android:singleLine="true"
+                    android:textColor="@color/color_text_primary"
+                    android:textColorHint="@color/color_text_hint"
+                    android:textSize="@dimen/_14ssp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_14sdp"
+                    android:text="Vehicle Details"
+                    android:textColor="@color/color_text_secondary"
+                    android:textSize="@dimen/_12ssp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/carname_signup"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_50sdp"
+                    android:layout_marginTop="@dimen/_7sdp"
+                    android:background="@drawable/bg_app_input"
+                    android:hint="Car name / Model / Mfg year"
+                    android:inputType="textCapWords"
+                    android:paddingStart="@dimen/_13sdp"
+                    android:paddingEnd="@dimen/_13sdp"
+                    android:singleLine="true"
+                    android:textColor="@color/color_text_primary"
+                    android:textColorHint="@color/color_text_hint"
+                    android:textSize="@dimen/_14ssp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_14sdp"
+                    android:text="Create Password"
+                    android:textColor="@color/color_text_secondary"
+                    android:textSize="@dimen/_12ssp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/createpass_signup"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_50sdp"
+                    android:layout_marginTop="@dimen/_7sdp"
+                    android:background="@drawable/bg_app_input"
+                    android:hint="Create a password"
+                    android:inputType="textPassword"
+                    android:paddingStart="@dimen/_13sdp"
+                    android:paddingEnd="@dimen/_13sdp"
+                    android:singleLine="true"
+                    android:textColor="@color/color_text_primary"
+                    android:textColorHint="@color/color_text_hint"
+                    android:textSize="@dimen/_14ssp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_14sdp"
+                    android:text="Confirm Password"
+                    android:textColor="@color/color_text_secondary"
+                    android:textSize="@dimen/_12ssp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/confirmpass_signup"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_50sdp"
+                    android:layout_marginTop="@dimen/_7sdp"
+                    android:background="@drawable/bg_app_input"
+                    android:hint="Re-enter your password"
+                    android:inputType="textPassword"
+                    android:paddingStart="@dimen/_13sdp"
+                    android:paddingEnd="@dimen/_13sdp"
+                    android:singleLine="true"
+                    android:textColor="@color/color_text_primary"
+                    android:textColorHint="@color/color_text_hint"
+                    android:textSize="@dimen/_14ssp" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnSignup"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_52sdp"
+                    android:layout_marginTop="@dimen/_22sdp"
+                    android:background="@drawable/bg_signup_btn"
+                    android:backgroundTint="@null"
+                    android:elevation="@dimen/_3sdp"
+                    android:letterSpacing="0.08"
+                    android:text="CREATE ACCOUNT"
+                    android:textAllCaps="true"
+                    android:textColor="@color/color_on_primary"
+                    android:textSize="@dimen/_14ssp"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:layout_marginTop="25dp"
-            android:text="Already Have An Account ?"
-            android:textSize="15sp" />
+            android:layout_marginTop="@dimen/_22sdp"
+            android:gravity="center"
+            android:orientation="horizontal">
 
-        <TextView
-            android:id="@+id/loginsignup"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:layout_marginTop="5dp"
-            android:text="Log In"
-            android:textColor="#F849D60B"
-            android:textSize="20sp"
-            android:textStyle="bold" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Already have an account?"
+                android:textColor="@color/color_text_secondary"
+                android:textSize="@dimen/_13ssp" />
+
+            <TextView
+                android:id="@+id/loginsignup"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_6sdp"
+                android:background="?attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:padding="@dimen/_4sdp"
+                android:text="Log In"
+                android:textColor="@color/color_primary"
+                android:textSize="@dimen/_14ssp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
 
     </LinearLayout>
-
 </ScrollView>

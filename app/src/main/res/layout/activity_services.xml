@@ -3,391 +3,468 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fitsSystemWindows="true"
-    android:background="#F5F7F8"
-    android:fillViewport="true">
+    android:background="@drawable/bg_app_screen"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="@dimen/_12sdp">
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Request a Service"
             android:gravity="center"
-            android:textColor="#171717"
-            android:textSize="26sp"
+            android:text="Request a Service"
+            android:textColor="@color/color_text_primary"
+            android:textSize="@dimen/_24ssp"
             android:textStyle="bold" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:layout_marginBottom="18dp"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:layout_marginBottom="@dimen/_14sdp"
             android:gravity="center"
             android:text="Choose the roadside assistance you need"
-            android:textColor="#666666"
-            android:textSize="14sp" />
+            android:textColor="@color/color_text_secondary"
+            android:textSize="@dimen/_13ssp" />
 
         <GridLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:alignmentMode="alignMargins"
             android:columnCount="2"
-            android:useDefaultMargins="true">
+            android:useDefaultMargins="false">
 
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardTowTruck"
                 android:layout_width="0dp"
-                android:layout_height="155dp"
+                android:layout_height="@dimen/_145sdp"
                 android:layout_columnWeight="1"
-                app:cardCornerRadius="14dp"
-                app:cardElevation="4dp">
+                android:layout_margin="@dimen/_5sdp"
+                app:cardBackgroundColor="@color/color_surface"
+                app:cardCornerRadius="@dimen/card_radius"
+                app:cardElevation="@dimen/_3sdp"
+                app:cardUseCompatPadding="false">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:padding="12dp">
+                    android:padding="@dimen/_10sdp">
 
                     <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_width="@dimen/_58sdp"
+                        android:layout_height="@dimen/_58sdp"
+                        android:background="@drawable/bg_app_icon_container"
+                        android:gravity="center"
                         android:text="🚚"
-                        android:textSize="48sp" />
+                        android:textSize="@dimen/_32ssp" />
 
                     <TextView
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:gravity="center"
                         android:text="Tow Truck"
-                        android:textColor="#171717"
-                        android:textSize="16sp"
+                        android:textColor="@color/color_text_primary"
+                        android:textSize="@dimen/_14ssp"
                         android:textStyle="bold" />
+
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardFlatTire"
                 android:layout_width="0dp"
-                android:layout_height="155dp"
+                android:layout_height="@dimen/_145sdp"
                 android:layout_columnWeight="1"
-                app:cardCornerRadius="14dp"
-                app:cardElevation="4dp">
+                android:layout_margin="@dimen/_5sdp"
+                app:cardBackgroundColor="@color/color_surface"
+                app:cardCornerRadius="@dimen/card_radius"
+                app:cardElevation="@dimen/_3sdp"
+                app:cardUseCompatPadding="false">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:padding="12dp">
+                    android:padding="@dimen/_10sdp">
 
                     <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_width="@dimen/_58sdp"
+                        android:layout_height="@dimen/_58sdp"
+                        android:background="@drawable/bg_app_icon_container"
+                        android:gravity="center"
                         android:text="🛞"
-                        android:textSize="48sp" />
+                        android:textSize="@dimen/_32ssp" />
 
                     <TextView
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:gravity="center"
                         android:text="Flat Tire Change"
-                        android:textColor="#171717"
-                        android:textSize="15sp"
+                        android:textColor="@color/color_text_primary"
+                        android:textSize="@dimen/_13ssp"
                         android:textStyle="bold" />
+
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardBattery"
                 android:layout_width="0dp"
-                android:layout_height="155dp"
+                android:layout_height="@dimen/_145sdp"
                 android:layout_columnWeight="1"
-                app:cardCornerRadius="14dp"
-                app:cardElevation="4dp">
+                android:layout_margin="@dimen/_5sdp"
+                app:cardBackgroundColor="@color/color_surface"
+                app:cardCornerRadius="@dimen/card_radius"
+                app:cardElevation="@dimen/_3sdp"
+                app:cardUseCompatPadding="false">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:padding="12dp">
+                    android:padding="@dimen/_10sdp">
 
                     <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_width="@dimen/_58sdp"
+                        android:layout_height="@dimen/_58sdp"
+                        android:background="@drawable/bg_app_icon_container"
+                        android:gravity="center"
                         android:text="🔋"
-                        android:textSize="48sp" />
+                        android:textSize="@dimen/_32ssp" />
 
                     <TextView
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:gravity="center"
                         android:text="Battery Jumpstart"
-                        android:textColor="#171717"
-                        android:textSize="15sp"
+                        android:textColor="@color/color_text_primary"
+                        android:textSize="@dimen/_13ssp"
                         android:textStyle="bold" />
+
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardRepair"
                 android:layout_width="0dp"
-                android:layout_height="155dp"
+                android:layout_height="@dimen/_145sdp"
                 android:layout_columnWeight="1"
-                app:cardCornerRadius="14dp"
-                app:cardElevation="4dp">
+                android:layout_margin="@dimen/_5sdp"
+                app:cardBackgroundColor="@color/color_surface"
+                app:cardCornerRadius="@dimen/card_radius"
+                app:cardElevation="@dimen/_3sdp"
+                app:cardUseCompatPadding="false">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:padding="12dp">
+                    android:padding="@dimen/_10sdp">
 
                     <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_width="@dimen/_58sdp"
+                        android:layout_height="@dimen/_58sdp"
+                        android:background="@drawable/bg_app_icon_container"
+                        android:gravity="center"
                         android:text="🔧"
-                        android:textSize="48sp" />
+                        android:textSize="@dimen/_32ssp" />
 
                     <TextView
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:gravity="center"
                         android:text="Roadside Repair"
-                        android:textColor="#171717"
-                        android:textSize="15sp"
+                        android:textColor="@color/color_text_primary"
+                        android:textSize="@dimen/_13ssp"
                         android:textStyle="bold" />
+
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardFuel"
                 android:layout_width="0dp"
-                android:layout_height="155dp"
+                android:layout_height="@dimen/_145sdp"
                 android:layout_columnWeight="1"
-                app:cardCornerRadius="14dp"
-                app:cardElevation="4dp">
+                android:layout_margin="@dimen/_5sdp"
+                app:cardBackgroundColor="@color/color_surface"
+                app:cardCornerRadius="@dimen/card_radius"
+                app:cardElevation="@dimen/_3sdp"
+                app:cardUseCompatPadding="false">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:padding="12dp">
+                    android:padding="@dimen/_10sdp">
 
                     <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_width="@dimen/_58sdp"
+                        android:layout_height="@dimen/_58sdp"
+                        android:background="@drawable/bg_app_icon_container"
+                        android:gravity="center"
                         android:text="⛽"
-                        android:textSize="48sp" />
+                        android:textSize="@dimen/_32ssp" />
 
                     <TextView
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:gravity="center"
                         android:text="Fuel Delivery"
-                        android:textColor="#171717"
-                        android:textSize="16sp"
+                        android:textColor="@color/color_text_primary"
+                        android:textSize="@dimen/_14ssp"
                         android:textStyle="bold" />
+
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardLockout"
                 android:layout_width="0dp"
-                android:layout_height="155dp"
+                android:layout_height="@dimen/_145sdp"
                 android:layout_columnWeight="1"
-                app:cardCornerRadius="14dp"
-                app:cardElevation="4dp">
+                android:layout_margin="@dimen/_5sdp"
+                app:cardBackgroundColor="@color/color_surface"
+                app:cardCornerRadius="@dimen/card_radius"
+                app:cardElevation="@dimen/_3sdp"
+                app:cardUseCompatPadding="false">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:padding="12dp">
+                    android:padding="@dimen/_10sdp">
 
                     <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_width="@dimen/_58sdp"
+                        android:layout_height="@dimen/_58sdp"
+                        android:background="@drawable/bg_app_icon_container"
+                        android:gravity="center"
                         android:text="🔑"
-                        android:textSize="48sp" />
+                        android:textSize="@dimen/_32ssp" />
 
                     <TextView
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:gravity="center"
                         android:text="Lockout Service"
-                        android:textColor="#171717"
-                        android:textSize="15sp"
+                        android:textColor="@color/color_text_primary"
+                        android:textSize="@dimen/_13ssp"
                         android:textStyle="bold" />
+
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardOil"
                 android:layout_width="0dp"
-                android:layout_height="155dp"
+                android:layout_height="@dimen/_145sdp"
                 android:layout_columnWeight="1"
-                app:cardCornerRadius="14dp"
-                app:cardElevation="4dp">
+                android:layout_margin="@dimen/_5sdp"
+                app:cardBackgroundColor="@color/color_surface"
+                app:cardCornerRadius="@dimen/card_radius"
+                app:cardElevation="@dimen/_3sdp"
+                app:cardUseCompatPadding="false">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:padding="12dp">
+                    android:padding="@dimen/_10sdp">
 
                     <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_width="@dimen/_58sdp"
+                        android:layout_height="@dimen/_58sdp"
+                        android:background="@drawable/bg_app_icon_container"
+                        android:gravity="center"
                         android:text="🛢️"
-                        android:textSize="48sp" />
+                        android:textSize="@dimen/_32ssp" />
 
                     <TextView
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:gravity="center"
                         android:text="Oil Delivery"
-                        android:textColor="#171717"
-                        android:textSize="16sp"
+                        android:textColor="@color/color_text_primary"
+                        android:textSize="@dimen/_14ssp"
                         android:textStyle="bold" />
+
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardGeneral"
                 android:layout_width="0dp"
-                android:layout_height="155dp"
+                android:layout_height="@dimen/_145sdp"
                 android:layout_columnWeight="1"
-                app:cardCornerRadius="14dp"
-                app:cardElevation="4dp">
+                android:layout_margin="@dimen/_5sdp"
+                app:cardBackgroundColor="@color/color_surface"
+                app:cardCornerRadius="@dimen/card_radius"
+                app:cardElevation="@dimen/_3sdp"
+                app:cardUseCompatPadding="false">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:padding="12dp">
+                    android:padding="@dimen/_10sdp">
 
                     <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_width="@dimen/_58sdp"
+                        android:layout_height="@dimen/_58sdp"
+                        android:background="@drawable/bg_app_icon_container"
+                        android:gravity="center"
                         android:text="🆘"
-                        android:textSize="48sp" />
+                        android:textSize="@dimen/_32ssp" />
 
                     <TextView
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:gravity="center"
                         android:text="General Assistance"
-                        android:textColor="#171717"
-                        android:textSize="14sp"
+                        android:textColor="@color/color_text_primary"
+                        android:textSize="@dimen/_12ssp"
                         android:textStyle="bold" />
+
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardGeneralService"
                 android:layout_width="0dp"
-                android:layout_height="155dp"
+                android:layout_height="@dimen/_145sdp"
                 android:layout_columnWeight="1"
-                app:cardCornerRadius="14dp"
-                app:cardElevation="4dp">
+                android:layout_margin="@dimen/_5sdp"
+                app:cardBackgroundColor="@color/color_surface"
+                app:cardCornerRadius="@dimen/card_radius"
+                app:cardElevation="@dimen/_3sdp"
+                app:cardUseCompatPadding="false">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:padding="12dp">
+                    android:padding="@dimen/_10sdp">
 
                     <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_width="@dimen/_58sdp"
+                        android:layout_height="@dimen/_58sdp"
+                        android:background="@drawable/bg_app_icon_container"
+                        android:gravity="center"
                         android:text="🧰"
-                        android:textSize="48sp" />
+                        android:textSize="@dimen/_32ssp" />
 
                     <TextView
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:gravity="center"
                         android:text="General Service"
-                        android:textColor="#171717"
-                        android:textSize="16sp"
+                        android:textColor="@color/color_text_primary"
+                        android:textSize="@dimen/_13ssp"
                         android:textStyle="bold" />
+
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardAnnualService"
                 android:layout_width="0dp"
-                android:layout_height="155dp"
+                android:layout_height="@dimen/_145sdp"
                 android:layout_columnWeight="1"
-                app:cardCornerRadius="14dp"
-                app:cardElevation="4dp">
+                android:layout_margin="@dimen/_5sdp"
+                app:cardBackgroundColor="@color/color_surface"
+                app:cardCornerRadius="@dimen/card_radius"
+                app:cardElevation="@dimen/_3sdp"
+                app:cardUseCompatPadding="false">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:padding="12dp">
+                    android:padding="@dimen/_10sdp">
 
                     <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_width="@dimen/_58sdp"
+                        android:layout_height="@dimen/_58sdp"
+                        android:background="@drawable/bg_app_icon_container"
+                        android:gravity="center"
                         android:text="📅"
-                        android:textSize="48sp" />
+                        android:textSize="@dimen/_32ssp" />
 
                     <TextView
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:gravity="center"
                         android:text="Annual Service"
-                        android:textColor="#171717"
-                        android:textSize="16sp"
+                        android:textColor="@color/color_text_primary"
+                        android:textSize="@dimen/_13ssp"
                         android:textStyle="bold" />
+
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardInspection"
                 android:layout_width="0dp"
-                android:layout_height="155dp"
+                android:layout_height="@dimen/_145sdp"
                 android:layout_columnWeight="1"
-                app:cardCornerRadius="14dp"
-                app:cardElevation="4dp">
+                android:layout_margin="@dimen/_5sdp"
+                app:cardBackgroundColor="@color/color_surface"
+                app:cardCornerRadius="@dimen/card_radius"
+                app:cardElevation="@dimen/_3sdp"
+                app:cardUseCompatPadding="false">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:padding="12dp">
+                    android:padding="@dimen/_10sdp">
 
                     <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_width="@dimen/_58sdp"
+                        android:layout_height="@dimen/_58sdp"
+                        android:background="@drawable/bg_app_icon_container"
+                        android:gravity="center"
                         android:text="🔍"
-                        android:textSize="48sp" />
+                        android:textSize="@dimen/_32ssp" />
 
                     <TextView
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:gravity="center"
                         android:text="Inspection"
-                        android:textColor="#171717"
-                        android:textSize="16sp"
+                        android:textColor="@color/color_text_primary"
+                        android:textSize="@dimen/_14ssp"
                         android:textStyle="bold" />
+
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
