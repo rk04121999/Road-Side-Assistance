@@ -225,6 +225,42 @@
 
         </LinearLayout>
 
+
+        <LinearLayout
+            android:id="@+id/layoutJourneyStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_12sdp"
+            android:background="@drawable/bg_app_card"
+            android:orientation="vertical"
+            android:padding="@dimen/_13sdp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/tvJourneyStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/color_primary"
+                android:textSize="@dimen/_14ssp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnConfirmMechanicArrived"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_44sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:background="@drawable/bg_app_button_primary"
+                android:text="Confirm Mechanic Arrived"
+                android:textAllCaps="false"
+                android:textColor="@color/color_on_primary"
+                android:textSize="@dimen/_12ssp"
+                android:textStyle="bold"
+                android:visibility="gone"
+                app:backgroundTint="@null" />
+
+        </LinearLayout>
+
+
         <LinearLayout
             android:id="@+id/layoutRequestActions"
             android:layout_width="match_parent"

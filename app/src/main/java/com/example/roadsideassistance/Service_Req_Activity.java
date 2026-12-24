@@ -97,6 +97,12 @@ public class Service_Req_Activity extends AppCompatActivity {
         isRequestAgain = getIntent().getBooleanExtra("requestAgain", false);
         isEditMode = requestId != null && !requestId.trim().isEmpty();
 
+        boolean isEmergency = getIntent().getBooleanExtra("emergencyRequest", false);
+
+        if (isEmergency) {
+            serviceName = "Emergency Assistance";
+        }
+
         if (serviceName == null || serviceName.trim().isEmpty()) {
             serviceName = "General Assistance";
         }
@@ -952,6 +958,14 @@ public class Service_Req_Activity extends AppCompatActivity {
                     user.getEmail() == null ? "" : user.getEmail());
             request.put("status", "Pending");
             request.put("createdAt", FieldValue.serverTimestamp());
+
+
+            boolean emergencyRequest = getIntent().getBooleanExtra("emergencyRequest", false);
+
+            if (emergencyRequest) {
+                request.put("priority", "Emergency");
+                request.put("isEmergency", true);
+            }
 
             firestore.collection("serviceRequests")
                     .add(request)

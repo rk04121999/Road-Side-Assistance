@@ -110,6 +110,10 @@
             android:name=".ManageServiceProviderProfileActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".Vehicle_Service_History_Activity"
+            android:exported="false" />
     </application>
 
 </manifest>

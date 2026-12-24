@@ -17,6 +17,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.firebase.Timestamp;
+import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
@@ -197,6 +198,48 @@ public class MyRequestAdapter extends RecyclerView.Adapter<MyRequestAdapter.Requ
             }
         });
 
+        String journeyStatus = document.getString("journeyStatus");
+        Boolean arrivalConfirmedValue = document.getBoolean("arrivalConfirmed");
+        boolean arrivalConfirmed = arrivalConfirmedValue != null && arrivalConfirmedValue;
+
+        holder.layoutJourneyStatus.setVisibility(View.GONE);
+        holder.btnConfirmMechanicArrived.setVisibility(View.GONE);
+        holder.tvJourneyStatus.setText("");
+
+        if (technicianAssigned && journeyStatus != null && !journeyStatus.trim().isEmpty()) {
+
+            holder.layoutJourneyStatus.setVisibility(View.VISIBLE);
+
+            if ("ON_THE_WAY".equals(journeyStatus)) {
+                holder.tvJourneyStatus.setText("Mechanic is on the way to your location.");
+
+            } else if ("ARRIVED_WAITING_CONFIRMATION".equals(journeyStatus)
+                    && !arrivalConfirmed) {
+
+                holder.tvJourneyStatus.setText(
+                        "Mechanic has arrived. Please confirm the arrival."
+                );
+
+                holder.btnConfirmMechanicArrived.setVisibility(View.VISIBLE);
+
+            } else if ("ARRIVAL_CONFIRMED".equals(journeyStatus) || arrivalConfirmed) {
+
+                holder.tvJourneyStatus.setText(
+                        "Arrival confirmed. Service is in progress."
+                );
+            }
+        }
+
+        holder.btnConfirmMechanicArrived.setOnClickListener(v -> {
+            new AlertDialog.Builder(context)
+                    .setTitle("Confirm Mechanic Arrival")
+                    .setMessage("Has the mechanic reached your location?")
+                    .setNegativeButton("Not Yet", (dialog, which) -> dialog.dismiss())
+                    .setPositiveButton("Yes, Confirm", (dialog, which) ->
+                            confirmMechanicArrival(document, requestId))
+                    .show();
+        });
+
         boolean isPending = status.equalsIgnoreCase("Pending");
 
         holder.btnEditRequest.setVisibility(isPending ? View.VISIBLE : View.GONE);
@@ -288,6 +331,53 @@ public class MyRequestAdapter extends RecyclerView.Adapter<MyRequestAdapter.Requ
         });
     }
 
+    private void confirmMechanicArrival(DocumentSnapshot document, String requestId) {
+
+        FirebaseAuth auth = FirebaseAuth.getInstance();
+
+        if (auth.getCurrentUser() == null) {
+            Toast.makeText(context, "Please login again", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        String currentUserId = auth.getCurrentUser().getUid();
+        String requestUserId = document.getString("userId");
+        String journeyStatus = document.getString("journeyStatus");
+        Boolean arrivalConfirmed = document.getBoolean("arrivalConfirmed");
+
+        if (requestUserId == null || !requestUserId.equals(currentUserId)) {
+            Toast.makeText(context, "You cannot confirm this request",
+                    Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        if (!"ARRIVED_WAITING_CONFIRMATION".equals(journeyStatus)
+                || Boolean.TRUE.equals(arrivalConfirmed)) {
+            Toast.makeText(context, "Mechanic arrival is not waiting for confirmation",
+                    Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        firestore.collection("serviceRequests")
+                .document(requestId)
+                .update(
+                        "arrivalConfirmed", true,
+                        "arrivalConfirmedAt", FieldValue.serverTimestamp(),
+                        "arrivalConfirmedBy", currentUserId,
+                        "journeyStatus", "ARRIVAL_CONFIRMED",
+                        "status", "In Progress",
+                        "updatedAt", FieldValue.serverTimestamp()
+                )
+                .addOnSuccessListener(unused ->
+                        Toast.makeText(context,
+                                "Mechanic arrival confirmed successfully",
+                                Toast.LENGTH_LONG).show())
+                .addOnFailureListener(e ->
+                        Toast.makeText(context,
+                                "Unable to confirm arrival: " + e.getMessage(),
+                                Toast.LENGTH_LONG).show());
+    }
+
     private String getText(DocumentSnapshot document, String field, String fallback) {
         String value = document.getString(field);
         return value == null || value.trim().isEmpty() ? fallback : value;
@@ -344,12 +434,17 @@ public class MyRequestAdapter extends RecyclerView.Adapter<MyRequestAdapter.Requ
         TextView technicianVehicle;
         TextView tvFuelType;
         TextView tvFuelQuantity;
+        TextView tvJourneyStatus;
+
         LinearLayout layoutTechnician;
+        LinearLayout layoutJourneyStatus;
+
         Button btnEditRequest;
         Button btnCancelRequest;
         Button btnGiveFeedback;
         Button btnRequestAgain;
         Button btnCallTechnician;
+        Button btnConfirmMechanicArrived;
 
         public RequestViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -370,6 +465,11 @@ public class MyRequestAdapter extends RecyclerView.Adapter<MyRequestAdapter.Requ
             technicianName = itemView.findViewById(R.id.tvTechnicianName);
             technicianPhone = itemView.findViewById(R.id.tvTechnicianPhone);
             technicianVehicle = itemView.findViewById(R.id.tvTechnicianVehicle);
+
+            layoutJourneyStatus = itemView.findViewById(R.id.layoutJourneyStatus);
+            tvJourneyStatus = itemView.findViewById(R.id.tvJourneyStatus);
+            btnConfirmMechanicArrived =
+                    itemView.findViewById(R.id.btnConfirmMechanicArrived);
 
             btnEditRequest = itemView.findViewById(R.id.btnEditRequest);
             btnCancelRequest = itemView.findViewById(R.id.btnCancelRequest);

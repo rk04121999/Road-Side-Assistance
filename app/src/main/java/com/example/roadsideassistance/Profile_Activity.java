@@ -65,6 +65,8 @@ public class Profile_Activity extends AppCompatActivity {
     Button btnAddVehicle;
     Button btnSavePreferences;
 
+    Button btnVehicleServiceHistory;
+
     TextView txtProfileName, tvNoVehicles;
     TextView tvRequestCount, tvLastUsed;
 
@@ -122,6 +124,7 @@ public class Profile_Activity extends AppCompatActivity {
         btnChangePassword = findViewById(R.id.btnChangePassword);
         btnAddVehicle = findViewById(R.id.btnAddVehicle);
         btnSavePreferences = findViewById(R.id.btnSavePreferences);
+        btnVehicleServiceHistory = findViewById(R.id.btnVehicleServiceHistory);
 
         txtProfileName = findViewById(R.id.txtProfileName);
         imgProfile = findViewById(R.id.imgProfile);
@@ -136,6 +139,12 @@ public class Profile_Activity extends AppCompatActivity {
         auth = FirebaseAuth.getInstance();
         db = FirebaseFirestore.getInstance();
         sp = getSharedPreferences(ConstantSp.PREF, MODE_PRIVATE);
+
+        btnVehicleServiceHistory.setOnClickListener(v -> {
+            Intent intent = new Intent(Profile_Activity.this,
+                    Vehicle_Service_History_Activity.class);
+            startActivity(intent);
+        });
 
         profileImageFile = new File(getFilesDir(), "profile_picture.jpg");
 
@@ -178,6 +187,8 @@ public class Profile_Activity extends AppCompatActivity {
         btnAddVehicle.setOnClickListener(v -> showVehicleDialog(null));
         btnSavePreferences.setOnClickListener(v -> savePreferences());
     }
+
+
 
     private void showProfilePictureOptions() {
         String[] options;

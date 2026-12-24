@@ -1,4 +1,3 @@
-
 package com.example.roadsideassistance;
 
 import android.app.AlertDialog;
@@ -9,6 +8,7 @@ import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.content.Intent;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
@@ -41,6 +41,8 @@ public class Admin_Requests_Activity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_admin_requests);
+
+        findViewById(R.id.btnAdminLogout).setOnClickListener(v -> logoutAdmin());
 
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
 
@@ -102,6 +104,14 @@ public class Admin_Requests_Activity extends AppCompatActivity {
 
                     requests.clear();
                     requests.addAll(snapshot.getDocuments());
+
+                    requests.sort((first, second) -> {
+                        boolean firstEmergency = Boolean.TRUE.equals(first.getBoolean("isEmergency"));
+                        boolean secondEmergency = Boolean.TRUE.equals(second.getBoolean("isEmergency"));
+
+                        return Boolean.compare(secondEmergency, firstEmergency);
+                    });
+
                     adapter.notifyDataSetChanged();
 
                     tvAdminRequestMessage.setText(requests.isEmpty()
@@ -239,8 +249,16 @@ public class Admin_Requests_Activity extends AppCompatActivity {
             String status = value(request, "status");
             String location = value(request, "location");
             String technician = value(request, "technicianName");
+            boolean isEmergency = request.getBoolean("isEmergency") != null
+                    && request.getBoolean("isEmergency");
 
-            holder.tvService.setText(service.isEmpty() ? "Service Request" : service);
+            if (isEmergency) {
+                holder.tvService.setText("🚨 EMERGENCY - " + service);
+                holder.tvService.setTextColor(0xFFD32F2F);
+            } else {
+                holder.tvService.setText(service.isEmpty() ? "Service Request" : service);
+                holder.tvService.setTextColor(0xFF1565C0);
+            }
             holder.tvStatus.setText("Status: " + (status.isEmpty() ? "Unknown" : status));
             holder.tvLocation.setText("Location: "
                     + (location.isEmpty() ? "Not provided" : location));
@@ -287,6 +305,37 @@ public class Admin_Requests_Activity extends AppCompatActivity {
                 btnAssign = itemView.findViewById(R.id.btnAssignTechnician);
             }
         }
+    }
+
+
+    private void logoutAdmin() {
+        new AlertDialog.Builder(this)
+                .setTitle("Logout")
+                .setMessage("Are you sure you want to logout?")
+                .setPositiveButton("Yes", (dialog, which) -> {
+
+                    if (registration != null) {
+                        registration.remove();
+                        registration = null;
+                    }
+
+                    FirebaseAuth.getInstance().signOut();
+
+                    Intent intent = new Intent(
+                            Admin_Requests_Activity.this,
+                            MainActivity.class
+                    );
+
+                    intent.setFlags(
+                            Intent.FLAG_ACTIVITY_NEW_TASK |
+                                    Intent.FLAG_ACTIVITY_CLEAR_TASK
+                    );
+
+                    startActivity(intent);
+                    finish();
+                })
+                .setNegativeButton("No", null)
+                .show();
     }
 
     @Override

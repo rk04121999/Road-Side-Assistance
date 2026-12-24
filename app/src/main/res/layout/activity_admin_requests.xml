@@ -58,6 +58,22 @@
 
         </LinearLayout>
 
+        <Button
+            android:id="@+id/btnAdminLogout"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_46sdp"
+            android:layout_marginTop="@dimen/_12sdp"
+            android:background="@drawable/bg_app_button_primary"
+            app:backgroundTint="@null"
+            android:drawableStart="@android:drawable/ic_lock_power_off"
+            android:drawablePadding="@dimen/_8sdp"
+            android:gravity="center"
+            android:text="Logout"
+            android:textAllCaps="false"
+            android:textColor="@color/color_on_primary"
+            android:textSize="@dimen/_13ssp"
+            android:textStyle="bold" />
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -248,8 +264,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_10sdp"
-            android:nestedScrollingEnabled="false"
             android:clipToPadding="false"
+            android:nestedScrollingEnabled="false"
             android:overScrollMode="never"
             android:paddingBottom="@dimen/_12sdp" />
 

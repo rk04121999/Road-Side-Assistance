@@ -7,8 +7,10 @@ import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Button;
 
 import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
@@ -85,6 +87,30 @@ public class HomeActivity extends AppCompatActivity {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
+        });
+
+
+        Button btnEmergency = findViewById(R.id.btnEmergency);
+
+        btnEmergency.setOnClickListener(v -> {
+
+            new androidx.appcompat.app.AlertDialog.Builder(HomeActivity.this)
+                    .setTitle("Emergency SOS")
+                    .setMessage("Do you need immediate roadside assistance?")
+                    .setNegativeButton("Cancel", (dialog, which) -> dialog.dismiss())
+                    .setPositiveButton("Continue", (dialog, which) -> {
+
+                        Intent intent = new Intent(
+                                HomeActivity.this,
+                                Service_Req_Activity.class
+                        );
+
+                        intent.putExtra("serviceName", "Emergency Assistance");
+                        intent.putExtra("emergencyRequest", true);
+
+                        startActivity(intent);
+                    })
+                    .show();
         });
 
         rvServiceProviders = findViewById(R.id.rvServiceProviders);
